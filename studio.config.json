@@ -242,9 +242,10 @@
       "model": null
     },
     "nghien_cuu": {
-      "primary": "agy",
+      "primary": "claude_code",
       "backup": null,
-      "model": null
+      "model": null,
+      "note": "Bản chia sẻ: không cần gói Gemini. Máy chỉ có Codex thì Codex tự làm (mã 10)."
     },
     "bien_kich": {
       "primary": "claude_code",
@@ -252,10 +253,10 @@
       "model": null
     },
     "soat_kich_ban": {
-      "primary": "agy",
-      "backup": null,
+      "primary": "codex",
+      "backup": "claude_code",
       "model": null,
-      "note": "D7 (chủ kênh duyệt 2026-12-05): soát trước G2 bằng model khác model viết."
+      "note": "Soát trước G2 bằng model khác model viết (D7); không có ChatGPT thì Claude tự soát một lượt riêng."
     },
     "dung_storyboard": {
       "primary": "claude_code",
@@ -263,15 +264,16 @@
       "model": null
     },
     "prompt_hinh": {
-      "primary": "agy",
-      "backup": "claude_code",
-      "model": null
+      "primary": "claude_code",
+      "backup": null,
+      "model": null,
+      "note": "Bản chia sẻ: không cần gói Gemini."
     },
     "tao_anh": {
-      "primary": "agy",
-      "backup": "codex",
+      "primary": "codex",
+      "backup": null,
       "model": null,
-      "note": "Codex khi agy hết hạn mức ảnh (429) — chủ kênh đồng ý 2026-11-30."
+      "note": "Vẽ ảnh bằng Codex (ChatGPT Plus) qua codex_image.mjs; hạn mức ảnh theo giờ."
     },
     "tao_video": {
       "primary": "veo_flow",
@@ -299,9 +301,10 @@
       "model": null
     },
     "seo": {
-      "primary": "agy",
-      "backup": "claude_code",
-      "model": null
+      "primary": "claude_code",
+      "backup": null,
+      "model": null,
+      "note": "Bản chia sẻ: không cần gói Gemini."
     },
     "phan_tich_so_lieu": {
       "primary": "claude_code",

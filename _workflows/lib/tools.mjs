@@ -99,8 +99,8 @@ export function doctor() {
   add('ffmpeg', 'ffmpeg', 'bắt buộc (âm thanh, dựng)', 'winget install Gyan.FFmpeg', ['-version']);
   add('ffprobe', 'ffprobe', 'bắt buộc', 'đi kèm ffmpeg', ['-version']);
   add('claude', 'Claude Code', 'nên có (biên kịch, dựng, điều phối)', 'Cài Claude Code: https://claude.com/claude-code (hoặc extension trong VS Code / Cursor)');
-  add('agy', 'Antigravity CLI (agy)', 'tùy chọn (nghiên cứu, ảnh — gói Gemini)', 'Cài Antigravity, đăng nhập một lần bằng lệnh agy');
-  add('codex', 'Codex CLI', 'tùy chọn (vẽ ảnh dự phòng)', 'Extension ChatGPT trong Cursor/VS Code');
+  add('agy', 'Antigravity CLI (agy)', 'tùy chọn (gói Gemini: xem video mẫu, xem lại bản dựng…)', 'Cài Antigravity, đăng nhập một lần bằng lệnh agy');
+  add('codex', 'Codex CLI', 'nên có (vẽ ảnh, soát kịch bản — ChatGPT Plus)', 'Extension ChatGPT trong Cursor/VS Code');
   add('git', 'Git', 'nên có (lưu lịch sử thay đổi)', 'Cài Git for Windows');
   const nm = path.join(P.ROOT, 'studio_remotion', 'node_modules', 'remotion');
   rows.push({ id: 'remotion', name: 'Thư viện dựng Remotion', need: 'bắt buộc (dựng video)', ok: fs.existsSync(nm), path: fs.existsSync(nm) ? P.rel(nm) : null, version: (() => { try { return JSON.parse(fs.readFileSync(path.join(nm, 'package.json'), 'utf8')).version; } catch { return null; } })(), hint: 'Chạy: node _workflows/bin/setup.mjs --install (cài studio_remotion bằng npm ci)' });

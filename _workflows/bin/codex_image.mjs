@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // =============================================================================
-// codex_image.mjs — Vẽ MỘT ảnh bằng Codex CLI (ChatGPT Plus): công cụ dự phòng của vai trò tao_anh
+// codex_image.mjs — Vẽ MỘT ảnh bằng Codex CLI (ChatGPT Plus) cho vai trò tao_anh khi gán kết nối codex
 //                   (STUDIO_RULES.md mục 3) — dùng được cả khi Claude Code chạy nền từ ứng dụng
 //
 //   node _workflows/bin/codex_image.mjs --out <file .png trong assets/ của tập> [--ep <tập>]
@@ -47,7 +47,11 @@ function main() {
 
   const genRoot = path.join(os.homedir(), '.codex', 'generated_images');
   const t0 = Date.now() - 2000;
-  const r = spawnSync(bin, ['exec', '--skip-git-repo-check', '--ephemeral', '-s', 'read-only', '-c', 'model_reasoning_effort="low"', ...refs.flatMap((x) => ['-i', path.resolve(P.ROOT, x)]), '-'], { input: prompt, encoding: 'utf8', cwd: P.ROOT, windowsHide: true, timeout: 15 * 60 * 1000, maxBuffer: 32 * 1024 * 1024 });
+  // Chạy trong thư mục tạm (như codex_text.mjs): ở gốc xưởng Codex sẽ nạp AGENTS.md (luật của agent điều phối)
+  // vào một lượt chỉ để vẽ một ảnh. Ảnh tham chiếu đã là đường dẫn tuyệt đối; ảnh ra vẫn ở ~/.codex/generated_images.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'codex-image-'));
+  const r = spawnSync(bin, ['exec', '--skip-git-repo-check', '--ephemeral', '-s', 'read-only', '-c', 'model_reasoning_effort="low"', ...refs.flatMap((x) => ['-i', path.resolve(P.ROOT, x)]), '-'], { input: prompt, encoding: 'utf8', cwd: tmp, windowsHide: true, timeout: 15 * 60 * 1000, maxBuffer: 32 * 1024 * 1024 });
+  try { fs.rmSync(tmp, { recursive: true, force: true }); } catch { /* thư mục tạm */ }
   const text = `${r.stdout ?? ''}\n${r.stderr ?? ''}`;
   if (/usage limit|rate limit|429|quota|too many requests/i.test(text) && r.status !== 0) return fail(`Codex hết hạn mức: ${text.trim().split('\n').slice(-3).join(' ')}`, 6);
   // ảnh mới nhất tạo sau lúc bắt đầu — chỉ trong thư mục của ĐÚNG phiên này (Codex in "session id: …"),

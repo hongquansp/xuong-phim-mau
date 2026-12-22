@@ -1,4 +1,4 @@
-# Hướng dẫn dùng ứng dụng Xưởng Phim (bản dùng thử 0.2.0)
+# Hướng dẫn dùng ứng dụng Xưởng Phim (bản dùng thử 0.2.1)
 
 Xưởng Phim là ứng dụng chạy trên máy của bạn để làm video YouTube. AI làm các việc tìm hiểu, viết, vẽ, dựng. **Bạn quyết ở các bước quan trọng.**
 

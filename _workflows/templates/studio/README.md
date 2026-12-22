@@ -9,17 +9,18 @@ AI làm phần nháp và việc cơ học: nghiên cứu chủ đề, viết k�
 ## Cần chuẩn bị
 
 - Máy **Windows 10 hoặc 11**, có mạng.
-- **Cursor** (hoặc VS Code), cài 2 extension: **Claude Code** và **ChatGPT**.
+- **Cursor** (hoặc VS Code), cài extension **Claude Code** và/hoặc **ChatGPT** (Codex).
 - Tài khoản:
-  - **Claude** gói trả phí: viết kịch bản, điều phối, dựng video.
-  - **ChatGPT Plus**: vẽ ảnh, soát kịch bản.
+  - **Claude** gói trả phí: trợ lý chính, viết kịch bản, điều phối, dựng video. Khuyên dùng.
+  - **ChatGPT Plus**: vẽ ảnh, soát kịch bản. Không có Claude thì Codex (trong extension ChatGPT) cũng lái được xưởng, nhưng phải nhắn từng bước.
   - **ElevenLabs**: giọng đọc AI. Lấy khóa API tại https://elevenlabs.io/app/settings/api-keys
+- **Không cần** gói Gemini. Có Gemini (Antigravity) thì dùng thêm được hai việc: bóc cách làm của một video mẫu, và AI xem lại bản dựng.
 
 ## Cài đặt (khoảng 20–30 phút)
 
-**Cách nhanh:** tạo thư mục `C:\XuongPhim`, mở bằng Cursor, rồi nhắn cho Claude Code:
+**Cách nhanh:** tạo thư mục `C:\XuongPhim`, mở bằng Cursor, rồi nhắn cho Claude Code (hoặc Codex):
 *"Đọc https://github.com/... (link kho này) và làm theo README để cài Xưởng Phim vào thư mục này."*
-Claude sẽ tự chạy các bước dưới đây, chỉ dừng lại khi cần bạn đăng nhập.
+Trợ lý sẽ tự chạy các bước dưới đây, chỉ dừng lại khi cần bạn đăng nhập hoặc cho phép.
 
 **Cách tự làm:**
 
@@ -42,14 +43,17 @@ Claude sẽ tự chạy các bước dưới đây, chỉ dừng lại khi cần
    ```
    Phải thấy dòng **"✓ Đủ công cụ bắt buộc"**.
 4. Bấm đúp biểu tượng **Xưởng Phim** trên màn hình. Ứng dụng mở ở http://localhost:4321.
-5. Làm theo **[HUONG_DAN.md](HUONG_DAN.md)**:
+5. Làm theo **[HUONG_DAN_SU_DUNG.md](HUONG_DAN_SU_DUNG.md)**:
    - vào **Khóa API**, nhập khóa ElevenLabs;
    - bấm **Tạo kênh** và trả lời trình hướng dẫn: tên kênh, khán giả, giọng điệu, giọng đọc, phong cách hình;
-   - gửi ý tưởng video đầu tiên.
+   - làm video đầu tiên.
 
 ## Cách dùng
 
-- **Chế độ đơn giản** (trong ứng dụng): gửi ý tưởng → đọc và duyệt kịch bản → xem bản nháp → bấm Xuất bản → chọn tiêu đề và ảnh bìa. Sau đó bạn tự tải video lên YouTube.
+**Hướng dẫn đầy đủ từng bước: [HUONG_DAN_SU_DUNG.md](HUONG_DAN_SU_DUNG.md)**, có cả cách dùng bằng Claude Code và bằng Codex. Hướng dẫn từng màn hình của ứng dụng: [HUONG_DAN.md](HUONG_DAN.md).
+
+- **Chế độ đơn giản** (trong ứng dụng, cần Claude Code): gửi ý tưởng → đọc và duyệt kịch bản → xem bản nháp → bấm Xuất bản → chọn tiêu đề và ảnh bìa. Sau đó bạn tự tải video lên YouTube.
+- **Dùng Codex:** nhắn từng bước bằng lời, theo mục 4C của HUONG_DAN_SU_DUNG.md. Codex tự đọc `AGENTS.md` để biết luật của xưởng.
 - **Chế độ chuyên gia** (gõ lệnh trong Claude Code):
 
 | Lệnh | Việc |
@@ -63,7 +67,7 @@ Claude sẽ tự chạy các bước dưới đây, chỉ dừng lại khi cần
 | `/pack-seo <mã tập>` | Soạn tiêu đề, mô tả, thẻ, ảnh bìa |
 | `/approve <mã tập> G0…G5` | **Bạn** duyệt một chốt (AI không bao giờ tự duyệt) |
 
-Muốn hiểu sâu cách xưởng vận hành, đọc **[STUDIO_RULES.md](STUDIO_RULES.md)** (luật chung) và **[CLAUDE.md](CLAUDE.md)** (việc của Claude).
+Muốn hiểu sâu cách xưởng vận hành, đọc **[STUDIO_RULES.md](STUDIO_RULES.md)** (luật chung), **[CLAUDE.md](CLAUDE.md)** (việc của Claude) và **[AGENTS.md](AGENTS.md)** (việc của Codex).
 
 ## Cập nhật bản mới
 
