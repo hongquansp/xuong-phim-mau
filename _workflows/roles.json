@@ -1,0 +1,51 @@
+{
+  "$schema": "schemas/roles.schema.json",
+  "schema_version": "1.0",
+  "_doc": "Danh mục vai trò của xưởng (lõi — kế hoạch xưởng đa dự án mục 7). Vai trò AI ghi khả năng bắt buộc; chỉ kết nối đủ khả năng mới gán được. Kết nối và cách gán mặc định: studio.config.json ở gốc xưởng; dự án ghi đè trong project.json → roles. Kiểm: node _workflows/bin/studio.mjs roles.",
+  "principles": [
+    "Việc điều phối (trình tự bước, chốt duyệt, kiểm file) do code làm; AI chỉ làm nội dung — đổi model không làm hỏng quy trình.",
+    "AI \"soát\" không bao giờ thay người \"duyệt\": P0 và G0–G5 chỉ chủ kênh duyệt.",
+    "Vai trò soát nên dùng kết nối khác với vai trò được soát (review_of).",
+    "Mọi file AI trả về đều qua schema và studio.mjs validate trước khi sang bước sau.",
+    "Khóa API không bao giờ nằm trong studio.config.json hay project.json — khóa để trong .secrets/."
+  ],
+  "capabilities": {
+    "van_ban": { "name": "Viết, biên tập văn bản" },
+    "viet_dai_vi": { "name": "Viết dài tiếng Việt tự nhiên, giàu cảm xúc" },
+    "viet_dai_en": { "name": "Viết dài tiếng Anh tự nhiên như người bản xứ" },
+    "doc_dai": { "name": "Đọc tài liệu dài, đối chiếu chi tiết" },
+    "tim_web": { "name": "Tìm kiếm web" },
+    "dan_nguon": { "name": "Dẫn nguồn kiểm chứng được" },
+    "xem_video": { "name": "Xem, hiểu nội dung video" },
+    "nghe_am_thanh": { "name": "Nghe, hiểu âm thanh" },
+    "thao_tac_file": { "name": "Đọc, ghi file trong xưởng" },
+    "theo_schema": { "name": "Xuất JSON đúng schema" },
+    "code": { "name": "Viết, sửa code" },
+    "chay_lenh": { "name": "Chạy lệnh, script" },
+    "sinh_anh": { "name": "Sinh ảnh" },
+    "anh_tham_chieu": { "name": "Nhận ảnh tham chiếu khi sinh ảnh" },
+    "sinh_video": { "name": "Sinh clip video" },
+    "tts": { "name": "Chuyển văn bản thành giọng nói" },
+    "sinh_am_thanh": { "name": "Sinh hiệu ứng âm thanh, nhạc nền" },
+    "lam_tay": { "name": "Người làm bằng tay" }
+  },
+  "roles": {
+    "phan_tich_mau": { "name": "Bóc DNA video mẫu", "kind": "ai", "skill": "01_clone_dna_extractor", "command": "/analyze-sample", "requires": ["xem_video", "doc_dai", "theo_schema"], "output": "01_research_or_dna.md + templates_dna/dna_*.json" },
+    "nghien_cuu": { "name": "Nghiên cứu & kiểm chứng số liệu", "kind": "ai", "skill": "02_deep_topic_research", "command": "/research", "requires": ["tim_web", "dan_nguon", "doc_dai"], "output": "01_research_or_dna.md" },
+    "bien_kich": { "name": "Viết kịch bản thu âm", "kind": "ai", "skill": "03_viral_scriptwriter", "command": "/make-script", "requires": ["viet_dai_vi", "doc_dai"], "requires_by_language": { "en": ["viet_dai_en", "doc_dai"] }, "output": "02_script_voice.md" },
+    "soat_kich_ban": { "name": "Soát kịch bản trước G2", "kind": "ai", "skill": null, "command": "/make-script", "requires": ["doc_dai", "van_ban"], "review_of": "bien_kich", "output": "02_script_review.md", "note": "Đối chiếu số liệu với hồ sơ nghiên cứu, kế hoạch 3 giây đầu (Shorts), trùng lời video mẫu (chế độ A). Chỉ ghi nhận xét — không sửa kịch bản, không duyệt." },
+    "dung_storyboard": { "name": "Đóng khung storyboard", "kind": "ai", "skill": "04_storyboard_architect", "command": "/build-storyboard", "requires": ["thao_tac_file", "theo_schema"], "output": "03_storyboard.json" },
+    "prompt_hinh": { "name": "Tối ưu prompt ảnh / video", "kind": "ai", "skill": "04_storyboard_architect", "command": "/build-storyboard", "requires": ["van_ban"], "output": "03_prompt_patch.json" },
+    "tao_anh": { "name": "Tạo ảnh B-roll", "kind": "ai", "skill": null, "command": null, "requires": ["sinh_anh", "anh_tham_chieu"], "output": "assets/broll/*", "note": "Chỉ vẽ ảnh đã qua G3; luôn kèm ảnh tham chiếu của dự án." },
+    "tao_video": { "name": "Tạo clip B-roll", "kind": "ai", "skill": null, "command": null, "requires": ["sinh_video"], "output": "assets/broll/*.mp4" },
+    "giong_doc": { "name": "Lồng tiếng", "kind": "ai", "skill": null, "command": null, "requires": ["tts"], "output": "assets/voice/* + audio_timing.json", "note": "Brief voice: human → chủ kênh tự thu, vai trò này bỏ qua." },
+    "am_thanh": { "name": "Hiệu ứng âm thanh, nhạc nền", "kind": "ai", "skill": null, "command": null, "requires": ["sinh_am_thanh"], "output": "assets/sfx/*, assets/music/*" },
+    "dung_video": { "name": "Dựng video Remotion", "kind": "ai", "skill": "05_remotion_director", "command": "/render", "requires": ["code", "chay_lenh", "thao_tac_file"], "output": "renders/" },
+    "kiem_ban_dung": { "name": "Xem và nghe kiểm bản dựng", "kind": "ai", "skill": "05_remotion_director", "command": "/render", "requires": ["xem_video", "nghe_am_thanh"], "review_of": "dung_video", "output": "báo cáo kiểm (trong hội thoại / 05_qa_*.md)", "note": "Video > 100 MB: gửi bản nén riêng để kiểm." },
+    "seo": { "name": "Gói đăng YouTube", "kind": "ai", "skill": "06_youtube_packaging_seo", "command": "/pack-seo", "requires": ["van_ban"], "output": "04_youtube_seo.md" },
+    "phan_tich_so_lieu": { "name": "Đọc số liệu sau đăng, rút bài học", "kind": "ai", "skill": null, "command": null, "requires": ["doc_dai", "van_ban"], "output": "05_metrics.md (phần nhận xét)", "note": "Số lấy bằng pipelines/yt_analytics.py; đọc theo STUDIO_RULES.md mục 6.2." },
+    "quan_tri_xuong": { "name": "Quản trị xưởng", "kind": "human", "requires": ["lam_tay"], "does": "Tạo dự án, kết nối AI, gán vai trò mặc định" },
+    "nguoi_duyet": { "name": "Người duyệt", "kind": "human", "requires": ["lam_tay"], "does": "Duyệt P0 và G0–G5 — không giao cho AI" },
+    "nguoi_san_xuat": { "name": "Người sản xuất", "kind": "human", "requires": ["lam_tay"], "does": "Điền brief, thu âm (nếu không dùng TTS), tạo clip Veo/Flow, upload, lên lịch" }
+  }
+}

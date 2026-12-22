@@ -1,0 +1,324 @@
+{
+  "$schema": "_workflows/schemas/studio_config.schema.json",
+  "schema_version": "1.0",
+  "_doc": "Kết nối AI của xưởng và cách gán mặc định cho từng vai trò (_workflows/roles.json). KHÔNG ghi khóa API ở đây — khóa lưu trong ứng dụng (Khóa API → .secrets/vault.json, mã hóa bằng tài khoản Windows). Dự án ghi đè trong project.json → roles. Kiểm: node _workflows/bin/studio.mjs roles · giao việc theo vai trò: node _workflows/bin/role_run.mjs <vai_trò>.",
+  "connections": {
+    "claude_code": {
+      "name": "Claude Code — phiên điều phối",
+      "kind": "agent",
+      "enabled": true,
+      "runner": "self",
+      "invoke": null,
+      "capabilities": [
+        "van_ban",
+        "viet_dai_vi",
+        "viet_dai_en",
+        "doc_dai",
+        "tim_web",
+        "dan_nguon",
+        "thao_tac_file",
+        "theo_schema",
+        "code",
+        "chay_lenh"
+      ],
+      "models": [],
+      "default_model": null,
+      "quota_group": "anthropic",
+      "quota_note": null,
+      "secret_ref": null,
+      "note": "Không xem được video; xem được ảnh tĩnh.",
+      "headless": {
+        "enabled": true,
+        "permission_mode": "acceptEdits",
+        "allowed_tools": [
+          "Read",
+          "Edit",
+          "Write",
+          "Glob",
+          "Grep",
+          "Skill",
+          "Bash(node _workflows/*)",
+          "Bash(node scripts/*)",
+          "Bash(bash _workflows/*)",
+          "Bash(uv run *)",
+          "Bash(ffprobe *)",
+          "Bash(ffmpeg *)",
+          "Bash(cd studio_remotion*)",
+          "Bash(ls *)",
+          "Bash(mkdir *)",
+          "Bash(cp *)",
+          "Bash(date*)"
+        ]
+      }
+    },
+    "agy": {
+      "name": "Antigravity CLI (Gemini) — headless",
+      "kind": "cli",
+      "enabled": true,
+      "runner": "agy",
+      "invoke": "bash _workflows/bin/agy_run.sh [-m <model>] <<'AGY_PROMPT_EOF' … AGY_PROMPT_EOF",
+      "capabilities": [
+        "van_ban",
+        "viet_dai_vi",
+        "viet_dai_en",
+        "doc_dai",
+        "tim_web",
+        "dan_nguon",
+        "xem_video",
+        "nghe_am_thanh",
+        "thao_tac_file",
+        "theo_schema",
+        "sinh_anh",
+        "anh_tham_chieu"
+      ],
+      "models": [
+        "hydrogen",
+        "flash",
+        "carbon",
+        "argon",
+        "neon"
+      ],
+      "default_model": "auto",
+      "quota_group": "google_gemini",
+      "quota_note": "Gói Pro: ảnh khoảng 15 ảnh / 5 giờ cho cả tài khoản (lỗi 429); không mở được video > 100 MB. auto = agy_run.sh chọn model mạnh nhất đang có.",
+      "secret_ref": null,
+      "note": "Headless không chạy được lệnh shell; không sửa STATUS.md, luật, project.json."
+    },
+    "codex": {
+      "name": "Codex CLI (ChatGPT Plus) — vẽ ảnh, soát chữ",
+      "kind": "cli",
+      "enabled": true,
+      "runner": "codex",
+      "invoke": "codex exec --skip-git-repo-check --ephemeral -s read-only -c model_reasoning_effort=\"low\" -i <ảnh tham chiếu>… -",
+      "capabilities": [
+        "sinh_anh",
+        "anh_tham_chieu",
+        "van_ban",
+        "doc_dai"
+      ],
+      "models": [],
+      "default_model": null,
+      "quota_group": "openai_chatgpt",
+      "quota_note": "Dùng hạn mức tạo ảnh của tài khoản ChatGPT Plus — ghi số ảnh vào Nhật ký.",
+      "secret_ref": null,
+      "note": "Chỉ đọc. Ảnh: codex_image.mjs (chỉ vẽ ảnh đã qua G3, Claude chép vào assets/broll/_goc/ — STUDIO_RULES.md mục 3). Chữ: codex_text.mjs, câu trả lời do Claude lưu. Không xem được video, không nghe được âm thanh."
+    },
+    "gemini_api": {
+      "name": "Google Gemini API — khóa của bạn",
+      "provider": "gemini",
+      "kind": "api",
+      "enabled": false,
+      "runner": "api",
+      "invoke": "node _workflows/bin/api_run.mjs --conn <mã> [-m model] [--ep tập] <<prompt",
+      "models": [],
+      "default_model": null,
+      "image_model": null,
+      "web_search": true,
+      "capabilities": [
+        "van_ban",
+        "viet_dai_vi",
+        "viet_dai_en",
+        "doc_dai",
+        "tim_web",
+        "dan_nguon",
+        "thao_tac_file",
+        "theo_schema",
+        "sinh_anh",
+        "anh_tham_chieu"
+      ],
+      "quota_group": "gemini_api",
+      "quota_note": "Tính tiền theo token/ảnh trên tài khoản Google AI Studio của bạn.",
+      "secret_ref": "vault:GEMINI_API_KEY",
+      "note": "Bật sau khi lưu khóa GEMINI_API_KEY và chọn model trong ứng dụng (Vai trò AI → Kết nối). Ảnh: chọn image_model là model ảnh của Gemini."
+    },
+    "openai_api": {
+      "name": "OpenAI API — khóa của bạn",
+      "provider": "openai",
+      "kind": "api",
+      "enabled": false,
+      "runner": "api",
+      "invoke": "node _workflows/bin/api_run.mjs --conn <mã> [-m model] [--ep tập] <<prompt",
+      "models": [],
+      "default_model": null,
+      "image_model": null,
+      "web_search": true,
+      "capabilities": [
+        "van_ban",
+        "viet_dai_vi",
+        "viet_dai_en",
+        "doc_dai",
+        "tim_web",
+        "dan_nguon",
+        "thao_tac_file",
+        "theo_schema",
+        "sinh_anh"
+      ],
+      "quota_group": "openai_api",
+      "quota_note": "Tính tiền theo token/ảnh trên tài khoản OpenAI Platform (khác gói ChatGPT Plus).",
+      "secret_ref": "vault:OPENAI_API_KEY",
+      "note": "Bật sau khi lưu khóa OPENAI_API_KEY và chọn model. Tạo ảnh qua API chưa dùng ảnh tham chiếu (bản dùng thử)."
+    },
+    "anthropic_api": {
+      "name": "Anthropic API (Claude) — khóa của bạn",
+      "provider": "anthropic",
+      "kind": "api",
+      "enabled": false,
+      "runner": "api",
+      "invoke": "node _workflows/bin/api_run.mjs --conn <mã> [-m model] [--ep tập] <<prompt",
+      "models": [],
+      "default_model": "claude-opus-5-5",
+      "image_model": null,
+      "web_search": true,
+      "capabilities": [
+        "van_ban",
+        "viet_dai_vi",
+        "viet_dai_en",
+        "doc_dai",
+        "tim_web",
+        "dan_nguon",
+        "thao_tac_file",
+        "theo_schema"
+      ],
+      "quota_group": "anthropic_api",
+      "quota_note": "Tính tiền theo token trên tài khoản Claude Console (khác gói Claude của Claude Code).",
+      "secret_ref": "vault:ANTHROPIC_API_KEY",
+      "note": "Bật sau khi lưu khóa ANTHROPIC_API_KEY. Không tạo ảnh."
+    },
+    "elevenlabs": {
+      "name": "ElevenLabs — giọng đọc, hiệu ứng âm thanh",
+      "kind": "api_script",
+      "enabled": true,
+      "runner": "script",
+      "provider": "elevenlabs",
+      "invoke": "uv run pipelines/elevenlabs_tts.py",
+      "capabilities": [
+        "tts",
+        "sinh_am_thanh"
+      ],
+      "models": [
+        "eleven_v4"
+      ],
+      "default_model": null,
+      "quota_group": "elevenlabs",
+      "quota_note": "Tính theo ký tự của gói ElevenLabs.",
+      "secret_ref": "vault:ELEVENLABS_API_KEY",
+      "note": "Giọng và model mặc định của từng kênh: project.json → voice. Khóa: lưu trong ứng dụng (Khóa API); script vẫn đọc được biến môi trường ELEVENLABS_API_KEY hoặc dòng trong .env ở gốc xưởng (agent không mở .env)."
+    },
+    "veo_flow": {
+      "name": "Veo / Flow — chủ kênh tự tạo clip",
+      "kind": "manual",
+      "enabled": true,
+      "runner": "manual",
+      "invoke": "Chủ kênh dán prompt đã duyệt G3 (03_broll_prompts.md) vào Veo/Flow, tải clip về assets/broll/",
+      "capabilities": [
+        "sinh_video"
+      ],
+      "models": [],
+      "default_model": null,
+      "quota_group": "google_flow",
+      "quota_note": null,
+      "secret_ref": null
+    },
+    "chu_kenh": {
+      "name": "Chủ kênh",
+      "kind": "human",
+      "enabled": true,
+      "runner": "human",
+      "invoke": null,
+      "capabilities": [
+        "lam_tay"
+      ],
+      "models": [],
+      "default_model": null,
+      "quota_group": null,
+      "quota_note": null,
+      "secret_ref": null
+    }
+  },
+  "assignments": {
+    "phan_tich_mau": {
+      "primary": "agy",
+      "backup": null,
+      "model": null
+    },
+    "nghien_cuu": {
+      "primary": "agy",
+      "backup": null,
+      "model": null
+    },
+    "bien_kich": {
+      "primary": "claude_code",
+      "backup": null,
+      "model": null
+    },
+    "soat_kich_ban": {
+      "primary": "agy",
+      "backup": null,
+      "model": null,
+      "note": "D7 (chủ kênh duyệt 2026-12-05): soát trước G2 bằng model khác model viết."
+    },
+    "dung_storyboard": {
+      "primary": "claude_code",
+      "backup": null,
+      "model": null
+    },
+    "prompt_hinh": {
+      "primary": "agy",
+      "backup": "claude_code",
+      "model": null
+    },
+    "tao_anh": {
+      "primary": "agy",
+      "backup": "codex",
+      "model": null,
+      "note": "Codex khi agy hết hạn mức ảnh (429) — chủ kênh đồng ý 2026-11-30."
+    },
+    "tao_video": {
+      "primary": "veo_flow",
+      "backup": null,
+      "model": null
+    },
+    "giong_doc": {
+      "primary": "elevenlabs",
+      "backup": null,
+      "model": null
+    },
+    "am_thanh": {
+      "primary": "elevenlabs",
+      "backup": null,
+      "model": null
+    },
+    "dung_video": {
+      "primary": "claude_code",
+      "backup": null,
+      "model": null
+    },
+    "kiem_ban_dung": {
+      "primary": "agy",
+      "backup": null,
+      "model": null
+    },
+    "seo": {
+      "primary": "agy",
+      "backup": "claude_code",
+      "model": null
+    },
+    "phan_tich_so_lieu": {
+      "primary": "claude_code",
+      "backup": null,
+      "model": null
+    },
+    "quan_tri_xuong": {
+      "primary": "chu_kenh",
+      "backup": null
+    },
+    "nguoi_duyet": {
+      "primary": "chu_kenh",
+      "backup": null
+    },
+    "nguoi_san_xuat": {
+      "primary": "chu_kenh",
+      "backup": null
+    }
+  }
+}

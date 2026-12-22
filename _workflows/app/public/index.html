@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="studio-token" content="%%TOKEN%%">
+<meta name="color-scheme" content="light dark">
+<title>Xưởng Phim</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='16' fill='%235b4cf0'/><path d='M24 19l22 13-22 13z' fill='white'/></svg>">
+<link rel="stylesheet" href="/app.css?v=%%VERSION%%">
+</head>
+<body data-mode="simple">
+<!-- Chế độ đơn giản: thanh trên cùng · Chế độ chuyên gia: thanh bên -->
+<header id="top">
+  <a class="brand" href="#/"><span class="logo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span><span class="brand-t"><b>Xưởng Phim</b><small>bản %%VERSION%%</small></span></a>
+  <nav id="topnav"></nav>
+  <button id="mode-switch" class="mode-btn" type="button"></button>
+</header>
+<div id="shell">
+  <aside id="side">
+    <div class="side-mode">Chế độ chuyên gia</div>
+    <nav id="nav"></nav>
+    <div class="side-foot"><a href="#/huong-dan">Hướng dẫn</a> · <a href="#/may">Kiểm tra máy</a></div>
+  </aside>
+  <main id="main"><div class="loading">Đang tải…</div></main>
+</div>
+<div id="toasts" aria-live="polite"></div>
+<script src="/app.js?v=%%VERSION%%" type="module"></script>
+</body>
+</html>

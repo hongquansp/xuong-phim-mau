@@ -1,0 +1,35 @@
+{
+  "_doc": "Bộ theme dựng của xưởng (màu + font). Dự án chọn qua project.json → style.theme; storyboard.theme ghi đè cho riêng một tập. 'default' = theme gốc — KHÔNG sửa (mọi tập cũ dựng lại phải ra đúng như cũ). Thêm theme: thêm một mục mới, chỉ ghi các màu khác default; font phải là tên trong FONTS của src/lib/theme.ts. render.mjs và studio.mjs đọc danh sách tên từ file này. 'name' là tên hiện cho người dùng trong ứng dụng.",
+  "themes": {
+    "default": {
+      "name": "Đêm vàng",
+      "description": "Theme gốc của xưởng: nền xanh đen, chữ trắng, nhấn vàng, font Be Vietnam Pro.",
+      "font": "BeVietnamPro",
+      "colors": {}
+    },
+    "giay_co": {
+      "name": "Giấy cổ",
+      "description": "Nền nâu sẫm, nhấn cam đất — hợp lịch sử, chuyện xưa, văn hóa.",
+      "font": "BeVietnamPro",
+      "colors": { "bg": "#17110b", "bg2": "#2a1d12", "panel": "rgba(23,17,11,0.84)", "fg": "#fbf3e6", "muted": "#c9b79f", "accent": "#f2a640", "accent2": "#e9d27a" }
+    },
+    "dai_duong": {
+      "name": "Đại dương",
+      "description": "Nền xanh biển đậm, nhấn xanh ngọc — hợp khoa học, vũ trụ, công nghệ.",
+      "font": "BeVietnamPro",
+      "colors": { "bg": "#06131d", "bg2": "#0d2433", "panel": "rgba(6,19,29,0.84)", "fg": "#eef8ff", "muted": "#9db6c7", "accent": "#4fd1ff", "accent2": "#7cf2c8" }
+    },
+    "rung_xanh": {
+      "name": "Rừng xanh",
+      "description": "Nền xanh lá thẫm, nhấn xanh chanh — hợp thiên nhiên, động vật, sức khỏe.",
+      "font": "BeVietnamPro",
+      "colors": { "bg": "#0a140d", "bg2": "#15261a", "panel": "rgba(10,20,13,0.84)", "fg": "#f1fbf2", "muted": "#a8c2ad", "accent": "#a6e65a", "accent2": "#ffd166" }
+    },
+    "keo_ngot": {
+      "name": "Kẹo ngọt",
+      "description": "Nền tím than, nhấn hồng tươi — hợp thiếu nhi, giải trí, đời sống.",
+      "font": "BeVietnamPro",
+      "colors": { "bg": "#160d22", "bg2": "#281a3b", "panel": "rgba(22,13,34,0.84)", "fg": "#fff5fb", "muted": "#c7b3d6", "accent": "#ff6fb5", "accent2": "#7ee0ff" }
+    }
+  }
+}

@@ -1,0 +1,7 @@
+{
+  "name": "Xưởng Phim",
+  "version": "0.2.0",
+  "channel": "dùng thử",
+  "default_port": 4321,
+  "_doc": "Thông tin phiên bản của ứng dụng Xưởng Phim (_workflows/app/). Đổi version khi phát hành gói mới (node _workflows/bin/build_release.mjs)."
+}

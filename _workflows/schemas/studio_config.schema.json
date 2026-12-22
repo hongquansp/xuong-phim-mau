@@ -1,0 +1,218 @@
+{
+  "$id": "studio_config.schema.json",
+  "title": "Cấu hình xưởng — kết nối AI và cách gán vai trò",
+  "description": "studio.config.json ở gốc xưởng. Khai báo các kết nối (công cụ / model AI và khả năng của chúng) và cách gán mặc định cho từng vai trò trong _workflows/roles.json. KHÔNG chứa khóa API — khóa nằm trong kho khóa của ứng dụng (.secrets/vault.json, mã hóa bằng tài khoản Windows) hoặc biến môi trường. Dự án ghi đè cách gán trong project.json → roles.",
+  "type": "object",
+  "required": [
+    "$schema",
+    "schema_version",
+    "connections",
+    "assignments"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schema_version": {
+      "const": "1.0"
+    },
+    "_doc": {
+      "type": "string"
+    },
+    "connections": {
+      "type": "object",
+      "description": "Mã kết nối → mô tả. Tên mã do người dùng đặt.",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "name",
+          "kind",
+          "enabled",
+          "capabilities",
+          "runner"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "agent",
+              "cli",
+              "api",
+              "api_script",
+              "manual",
+              "human"
+            ],
+            "description": "agent = chính phiên Claude Code đang điều phối · cli = công cụ dòng lệnh gọi headless · api = API chính thức bằng khóa của người dùng (_workflows/bin/api_run.mjs) · api_script = script trong pipelines/ gọi API · manual = người dùng tự thao tác theo prompt · human = người."
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "runner": {
+            "enum": [
+              "self",
+              "agy",
+              "api",
+              "codex",
+              "script",
+              "manual",
+              "human"
+            ],
+            "description": "Cách role_run.mjs giao việc: self = Claude tự làm · agy = _workflows/bin/agy_run.sh · api = _workflows/bin/api_run.mjs (agent đọc/ghi file trong phạm vi tập, gọi API chính thức) · codex = Claude gọi Codex chỉ đọc (STUDIO_RULES.md mục 3) · script = chạy script trong invoke · manual/human = in hướng dẫn cho người."
+          },
+          "invoke": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Lệnh/cách gọi để người đọc và role_run.mjs biết."
+          },
+          "capabilities": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9_]+$"
+            }
+          },
+          "models": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Model chọn được qua kết nối này (tên gọi tắt hoặc ID)."
+          },
+          "default_model": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "null/auto = công cụ tự chọn (vd agy_run.sh chọn model mạnh nhất)."
+          },
+          "quota_group": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Các kết nối cùng nhóm dùng chung hạn mức."
+          },
+          "quota_note": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "secret_ref": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Nơi đặt khóa — chỉ tham chiếu, không bao giờ ghi khóa: vault:TÊN_KHÓA (kho khóa của ứng dụng, .secrets/vault.json mã hóa DPAPI), env:TÊN_BIẾN, hoặc mô tả. Agent không mở."
+          },
+          "provider": {
+            "enum": [
+              "gemini",
+              "openai",
+              "anthropic",
+              "elevenlabs"
+            ],
+            "description": "Nhà cung cấp API (runner api hoặc kết nối có khóa). Khóa lấy theo secret_ref dạng vault:TÊN_KHÓA."
+          },
+          "image_model": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Model tạo ảnh (runner api, khả năng sinh_anh) — vd model ảnh của Gemini hoặc OpenAI."
+          },
+          "web_search": {
+            "type": "boolean",
+            "description": "Bật công cụ tìm web của nhà cung cấp cho runner api."
+          },
+          "headless": {
+            "type": "object",
+            "description": "Claude Code chạy nền từ ứng dụng (runner self): công cụ được phép.",
+            "additionalProperties": false,
+            "properties": {
+              "enabled": {
+                "type": "boolean"
+              },
+              "allowed_tools": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "permission_mode": {
+                "enum": [
+                  "acceptEdits",
+                  "default",
+                  "plan"
+                ]
+              }
+            }
+          },
+          "note": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "assignments": {
+      "type": "object",
+      "description": "Mã vai trò → kết nối chính + dự phòng (mặc định của xưởng).",
+      "propertyNames": {
+        "pattern": "^[a-z][a-z0-9_]+$"
+      },
+      "additionalProperties": {
+        "$ref": "#/definitions/assignment"
+      }
+    }
+  },
+  "definitions": {
+    "assignment": {
+      "type": "object",
+      "required": [
+        "primary"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "primary": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]+$",
+          "description": "Mã kết nối chính."
+        },
+        "backup": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[a-z][a-z0-9_]+$",
+          "description": "Kết nối dự phòng — chạy khi kết nối chính hết hạn mức hoặc lỗi."
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Model cho kết nối chính (null = mặc định của kết nối)."
+        },
+        "backup_model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

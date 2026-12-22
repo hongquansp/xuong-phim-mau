@@ -1,0 +1,5 @@
+# Chuẩn hóa xuống dòng LF cho mọi file văn bản (script .sh sẽ hỏng nếu bị đổi sang CRLF).
+* text=auto eol=lf
+# File chạy của Windows (cmd.exe) cần CRLF
+*.cmd text eol=crlf
+*.bat text eol=crlf

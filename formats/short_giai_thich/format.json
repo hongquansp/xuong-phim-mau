@@ -1,0 +1,122 @@
+{
+  "$schema": "../../_workflows/schemas/format.schema.json",
+  "schema_version": "1.0",
+  "format_id": "short_giai_thich",
+  "name": "Short giải thích",
+  "status": "active",
+  "description": "Video dọc 9:16, tối đa 3 phút: kể hoặc giải thích một ý, một lời hứa chính, mở bằng hành động trong 3 giây đầu, kết bằng câu trả lời.",
+  "x-suits": "Kênh mới cần lượt xem nhanh; chủ đề gói được trong một câu hỏi (vì sao…, ai…, chuyện gì xảy ra khi…). Đăng lại được lên TikTok/Reels.",
+  "x-effort": "Khoảng 8–15 ảnh B-roll/tập; 6 chốt G0–G5; một tập mất khoảng một ngày làm nếu hạn mức ảnh đủ.",
+  "storyboard_format": "short",
+  "aspect_ratio": "9:16",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "duration_sec": {
+    "min": 15,
+    "max": 180,
+    "default": 60
+  },
+  "loudness_lufs": -14,
+  "steps": [
+    {
+      "id": "brief",
+      "title": "Brief",
+      "gate": "G0",
+      "role": "nguoi_san_xuat",
+      "skill": null,
+      "command": "/new-ep",
+      "output": "00_input_brief.md"
+    },
+    {
+      "id": "nghien_cuu",
+      "title": "Nghiên cứu (B) hoặc bóc DNA video mẫu (A)",
+      "gate": "G1",
+      "role": "nghien_cuu",
+      "alt_role": "phan_tich_mau",
+      "skill": "02_deep_topic_research",
+      "command": "/research",
+      "output": "01_research_or_dna.md",
+      "note": "Chế độ A: skill 01_clone_dna_extractor qua /analyze-sample, vai trò phan_tich_mau"
+    },
+    {
+      "id": "kich_ban",
+      "title": "Kịch bản thu âm",
+      "gate": null,
+      "role": "bien_kich",
+      "skill": "03_viral_scriptwriter",
+      "command": "/make-script",
+      "output": "02_script_voice.md",
+      "note": "Có kế hoạch 0–1 / 1–2 / 2–3 giây (rules.md mục 1)"
+    },
+    {
+      "id": "soat_kich_ban",
+      "title": "AI soát kịch bản (trước G2)",
+      "gate": "G2",
+      "role": "soat_kich_ban",
+      "skill": null,
+      "command": "/make-script",
+      "output": "02_script_review.md",
+      "note": "Đối chiếu số liệu với hồ sơ nghiên cứu, kế hoạch mở đầu, trùng lời video mẫu; chỉ ghi nhận xét. AI soát không thay chủ kênh duyệt G2 (D7)."
+    },
+    {
+      "id": "giong",
+      "title": "Thu âm / TTS",
+      "gate": null,
+      "role": "giong_doc",
+      "skill": null,
+      "command": null,
+      "output": "assets/voice/* + audio_timing.json",
+      "note": "Kiểm kỹ thuật STUDIO_RULES.md mục 6"
+    },
+    {
+      "id": "storyboard",
+      "title": "Storyboard + prompt B-roll",
+      "gate": "G3",
+      "role": "dung_storyboard",
+      "skill": "04_storyboard_architect",
+      "command": "/build-storyboard",
+      "output": "03_storyboard.json + 03_broll_prompts.md",
+      "note": "prompt_hinh tối ưu prompt; G3 trước khi tốn hạn mức tạo ảnh"
+    },
+    {
+      "id": "tao_asset",
+      "title": "Tạo ảnh / clip B-roll",
+      "gate": null,
+      "role": "tao_anh",
+      "skill": null,
+      "command": null,
+      "output": "assets/broll/*",
+      "note": "Clip video: vai trò tao_video"
+    },
+    {
+      "id": "dung",
+      "title": "Dựng video",
+      "gate": "G4",
+      "role": "dung_video",
+      "skill": "05_remotion_director",
+      "command": "/render",
+      "output": "renders/",
+      "note": "kiem_ban_dung xem/nghe kiểm trước khi báo chủ kênh"
+    },
+    {
+      "id": "seo",
+      "title": "Gói đăng YouTube",
+      "gate": "G5",
+      "role": "seo",
+      "skill": "06_youtube_packaging_seo",
+      "command": "/pack-seo",
+      "output": "04_youtube_seo.md"
+    },
+    {
+      "id": "dang",
+      "title": "Upload, lên lịch",
+      "gate": null,
+      "role": "nguoi_san_xuat",
+      "skill": null,
+      "command": null,
+      "output": "—"
+    }
+  ],
+  "rules_file": "rules.md"
+}

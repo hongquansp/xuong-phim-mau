@@ -1,0 +1,49 @@
+{
+  "$schema": "../../_workflows/schemas/project.schema.json",
+  "schema_version": "1.0",
+  "project_id": "{{PROJECT_ID}}",
+  "name": "{{NAME}}",
+  "status": "active",
+  "created": "{{CREATED}}",
+  "gate": {
+    "gate": "P0",
+    "status": "draft",
+    "approved_by": null,
+    "approved_at": null,
+    "notes": ""
+  },
+  "channel": {
+    "niche": "[ĐIỀN]",
+    "language": "vi",
+    "audience": "[ĐIỀN]",
+    "tone": "[ĐIỀN]",
+    "address": "[ĐIỀN]",
+    "cta": "[ĐIỀN]",
+    "schedule": "[ĐIỀN]",
+    "youtube_url": null
+  },
+  "formats": ["short_giai_thich"],
+  "style": {
+    "visual": "[ĐIỀN]",
+    "style_anchor": null,
+    "style_anchor_ref": null,
+    "theme": "default",
+    "reference_images": []
+  },
+  "characters": [],
+  "voice": {
+    "mode": "tts",
+    "provider": null,
+    "voice_id": null,
+    "voice_name": null,
+    "model": null,
+    "speech_rate_sps": 3.8
+  },
+  "dna_default": null,
+  "youtube": {
+    "analytics": false,
+    "token_file": null
+  },
+  "rules_file": "rules.md",
+  "roles": {}
+}

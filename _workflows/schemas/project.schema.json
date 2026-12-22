@@ -1,0 +1,137 @@
+{
+  "$id": "project.schema.json",
+  "title": "Hồ sơ dự án con (kênh)",
+  "description": "projects/<project_id>/project.json — thông tin riêng của một kênh. Lõi xưởng đọc file này thay cho mục 1 của bộ luật cũ. Mỗi trường có description (giải thích), x-hint (gợi ý cho người điền) và examples (ví dụ) — trình hướng dẫn /new-project và tool sau này đọc chính các trường đó. Ô chưa biết ghi \"[ĐIỀN]\" — agent không tự bịa.",
+  "type": "object",
+  "required": ["$schema", "schema_version", "project_id", "name", "status", "gate", "channel", "formats", "style", "voice", "youtube"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0" },
+    "project_id": {
+      "type": "string",
+      "pattern": "^[a-z][a-z0-9_]{1,40}$",
+      "description": "Mã dự án = tên thư mục projects/<mã>. Không đổi sau khi đã có tập.",
+      "x-wizard": { "step": 1, "title": "Định danh" },
+      "x-hint": "Viết thường, không dấu, nối bằng gạch dưới; ngắn, dễ gõ.",
+      "examples": ["kenh_lich_su", "vu_tru_bao_la"]
+    },
+    "name": {
+      "type": "string", "minLength": 1, "maxLength": 100,
+      "description": "Tên hiển thị của dự án / kênh.",
+      "x-wizard": { "step": 1, "title": "Định danh" },
+      "examples": ["Kênh Lịch Sử", "Vũ Trụ Bao La"]
+    },
+    "status": { "enum": ["active", "paused", "archived"], "description": "active = đang làm · paused = tạm dừng · archived = lưu trữ (không tạo tập mới)." },
+    "created": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "gate": {
+      "type": "object",
+      "description": "Chốt P0 — Hồ sơ dự án. Chỉ chủ kênh duyệt (như G0–G5). Chưa duyệt thì /new-ep từ chối tạo tập trong dự án.",
+      "required": ["gate", "status", "approved_by", "approved_at", "notes"],
+      "additionalProperties": false,
+      "properties": {
+        "gate": { "const": "P0" },
+        "status": { "enum": ["draft", "review", "approved", "changes_requested"] },
+        "approved_by": { "type": ["string", "null"] },
+        "approved_at": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string" }
+      }
+    },
+    "channel": {
+      "type": "object",
+      "description": "Thông tin kênh — dùng cho kịch bản (giọng điệu, xưng hô), SEO và CTA.",
+      "x-wizard": { "step": 2, "title": "Kênh" },
+      "required": ["niche", "language", "audience", "tone", "address", "cta", "schedule"],
+      "additionalProperties": false,
+      "properties": {
+        "niche": { "type": "string", "description": "Ngách / chủ đề chính.", "x-hint": "Một câu: chủ đề + cách kể khác biệt. AI có thể nháp từ một câu mô tả ý tưởng.", "examples": ["Lịch sử thế giới kể bằng bản đồ động", "Vũ trụ và thiên văn cho người mới, có hình 3D"] },
+        "language": { "type": "string", "pattern": "^[a-z]{2}(-[A-Z]{2})?$", "description": "Mã ngôn ngữ chính.", "examples": ["vi", "en"] },
+        "audience": { "type": "string", "description": "Ai xem: độ tuổi, mối quan tâm, trình độ.", "x-hint": "Càng cụ thể càng dễ viết hook đúng người.", "examples": ["18–35 tuổi, thích lịch sử nhưng ngại sách dày"] },
+        "tone": { "type": "string", "description": "Giọng điệu.", "examples": ["kể chuyện tỉnh rụi, hơi hóm", "chuyên gia nhưng gần gũi"] },
+        "address": { "type": "string", "description": "Cách xưng hô với người xem.", "examples": ["mình – bạn"] },
+        "cta": { "type": "string", "description": "Lời kêu gọi chuẩn cuối video.", "examples": ["Theo dõi kênh để xem trận tiếp theo"] },
+        "schedule": { "type": "string", "description": "Lịch đăng.", "examples": ["Shorts hằng ngày 18:45", "video dài thứ 3 & thứ 6"] },
+        "youtube_url": { "type": ["string", "null"], "description": "Đường dẫn kênh (nếu đã có)." }
+      }
+    },
+    "formats": {
+      "type": "array", "minItems": 1,
+      "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+      "description": "Các kiểu phim dự án làm — mã thư mục trong formats/.",
+      "x-wizard": { "step": 3, "title": "Kiểu phim" },
+      "x-hint": "Short giải thích hợp kênh mới cần lượt xem nhanh; video dài cần giờ xem để bật kiếm tiền; phim truyện tốn nhiều ảnh và công duyệt nhất.",
+      "examples": [["short_giai_thich", "video_dai"]]
+    },
+    "style": {
+      "type": "object",
+      "description": "Phong cách hình — áp cho mọi prompt ảnh/video và theme dựng.",
+      "x-wizard": { "step": 4, "title": "Phong cách hình" },
+      "required": ["visual", "theme"],
+      "additionalProperties": false,
+      "properties": {
+        "visual": { "type": "string", "description": "Kiểu hình chính.", "x-hint": "3D khó giữ nhân vật nhất quán qua nhiều cảnh hơn 2D.", "examples": ["2D phẳng", "ảnh không gian kiểu điện ảnh + 3D dựng bằng code"] },
+        "style_anchor": { "type": ["string", "null"], "description": "Chuỗi tiếng Anh gắn vào MỌI prompt ảnh để đồng bộ phong cách." },
+        "style_anchor_ref": { "type": ["string", "null"], "description": "Hoặc trỏ tới mục STYLE_ANCHOR trong kinh thánh nhân vật (đường dẫn tương đối từ thư mục dự án)." },
+        "theme": { "type": "string", "description": "Bộ màu + font cho Remotion. \"default\" = theme gốc của xưởng.", "examples": ["default"] },
+        "reference_images": { "type": "array", "items": { "type": "string" }, "description": "Ảnh tham chiếu phong cách (đường dẫn tương đối từ thư mục dự án)." }
+      }
+    },
+    "characters": {
+      "type": "array", "items": { "type": "string" },
+      "description": "Kinh thánh nhân vật (đường dẫn tương đối từ thư mục dự án). Để trống nếu kênh không có nhân vật.",
+      "x-wizard": { "step": 5, "title": "Nhân vật" },
+      "x-hint": "Không mô tả giống người thật có thể nhận diện hay nhân vật có bản quyền.",
+      "examples": [["characters/char_nhan_vat_chinh_2d.md"]]
+    },
+    "voice": {
+      "type": "object",
+      "description": "Giọng đọc mặc định của kênh — brief từng tập có thể ghi đè.",
+      "x-wizard": { "step": 6, "title": "Giọng & âm thanh" },
+      "required": ["mode"],
+      "additionalProperties": false,
+      "properties": {
+        "mode": { "enum": ["tts", "human"], "description": "tts = giọng AI (phải khai báo nội dung tổng hợp nếu giả người thật) · human = tự thu." },
+        "provider": { "type": ["string", "null"], "description": "Nhà cung cấp giọng AI (null nếu tự thu).", "examples": ["elevenlabs"] },
+        "voice_id": { "type": ["string", "null"], "description": "Mã giọng trong thư viện của nhà cung cấp — chọn bằng lệnh nghe thử (pipelines/elevenlabs_tts.py audition)." },
+        "voice_name": { "type": ["string", "null"], "description": "Tên giọng trong thư viện của nhà cung cấp (để người đọc nhận ra)." },
+        "model": { "type": ["string", "null"], "description": "Model chuyển văn bản thành giọng.", "examples": ["eleven_v4"] },
+        "cast_voices": { "type": ["string", "null"], "pattern": "^[^=;]+=[^=;@]+(@[0-9.]+)?(;\\s*[^=;]+=[^=;@]+(@[0-9.]+)?)*;?\\s*$", "description": "Kênh nhiều vai: giọng cố định của dàn nhân vật, cùng dạng tts_voices của brief (\"Vai=voice_id[@hệ số cao độ]; …\"). /new-ep chép vào tts_voices của brief từng tập.", "examples": ["Thầy giáo=<voice_id>; Học trò=<voice_id>@1.12"] },
+        "guest_voices": { "type": ["string", "null"], "pattern": "^[^=;]+=[^=;@]+(@[0-9.]+)?(;\\s*[^=;]+=[^=;@]+(@[0-9.]+)?)*;?\\s*$", "description": "Kênh nhiều vai: kho giọng cho vai chỉ có trong một tập (vd nhân vật lịch sử), dạng \"Nhãn=voice_id; …\". Skill 03 chọn từ đây và ghi vai mới vào tts_voices ở frontmatter kịch bản.", "examples": ["Ông già, Mỹ=<voice_id>; Vua, Anh=<voice_id>"] },
+        "speech_rate_sps": { "type": "number", "minimum": 2, "maximum": 7, "description": "Âm tiết/giây để ước lượng thời lượng; đo lại sau tập đầu.", "examples": [3.8] }
+      }
+    },
+    "dna_default": { "type": ["string", "null"], "description": "DNA mượn nhịp mặc định (đường dẫn từ gốc xưởng, trong templates_dna/).", "x-wizard": { "step": 7, "title": "Học từ video mẫu" } },
+    "youtube": {
+      "type": "object",
+      "description": "Kết nối YouTube chỉ đọc (pipelines/yt_analytics.py).",
+      "x-wizard": { "step": 9, "title": "Kết nối YouTube" },
+      "required": ["analytics"],
+      "additionalProperties": false,
+      "properties": {
+        "analytics": { "type": "boolean", "description": "Bật = yt_analytics.py pull/status chạy cho dự án này." },
+        "token_file": { "type": ["string", "null"], "description": "Nơi lưu khóa đăng nhập của kênh (từ gốc xưởng, trong .secrets/). null = .secrets/projects/<id>/youtube/token.json." }
+      }
+    },
+    "rules_file": { "type": ["string", "null"], "description": "Luật riêng của dự án (chỉ thêm/siết luật chung).", "x-wizard": { "step": 10, "title": "Luật riêng" }, "examples": ["rules.md"] },
+    "roles": {
+      "type": "object",
+      "description": "Ghi đè cách gán vai trò AI cho dự án này: mã vai trò (_workflows/roles.json) → {primary, backup, model}. {} = dùng cách gán mặc định của xưởng (studio.config.json). Kiểm: studio.mjs roles --project <mã>.",
+      "x-wizard": { "step": 8, "title": "Vai trò AI" },
+      "x-hint": "Chỉ hiện kết nối đủ khả năng cho vai trò; vai trò soát nên dùng model khác model viết.",
+      "examples": [{ "seo": { "primary": "claude_code", "backup": null } }],
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["primary"],
+        "additionalProperties": false,
+        "properties": {
+          "primary": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+          "backup": { "type": ["string", "null"], "pattern": "^[a-z][a-z0-9_]+$" },
+          "model": { "type": ["string", "null"] },
+          "backup_model": { "type": ["string", "null"] },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

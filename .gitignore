@@ -1,0 +1,77 @@
+# ============================================================
+# .gitignore — Xưởng phim YouTube_Project
+# Mục tiêu: không để file media/binary nặng lọt vào repo,
+# để Claude Code và Antigravity không đọc nhầm làm tràn ngữ cảnh.
+# ============================================================
+
+# --- Video ---
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.avi
+*.m4v
+*.mxf
+
+# --- Âm thanh ---
+*.wav
+*.mp3
+*.aac
+*.m4a
+*.flac
+*.ogg
+*.opus
+
+# --- File dự án đồ họa/dựng nặng ---
+*.psd
+*.aep
+*.prproj
+*.drp
+*.zip
+*.7z
+*.rar
+
+# --- Media theo tập (asset tạo ra, video mẫu tải về, bản render) ---
+projects/*/episodes/*/assets/*
+# …trừ script công cụ riêng của tập (dựng storyboard, cắt ghép…) — chữ, nhỏ, cần khi làm tiếp trên máy khác
+!projects/*/episodes/*/assets/_cong_cu/
+projects/*/research/**/assets/
+projects/*/episodes/*/raw_ref/
+projects/*/episodes/*/renders/
+
+# --- Node / Remotion ---
+node_modules/
+studio_remotion/out/
+studio_remotion/public/ep/
+.remotion/
+dist/
+build/
+
+# --- Python ---
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# --- Bí mật & cấu hình cá nhân (không bao giờ commit) ---
+.env
+.env.*
+*.pem
+*.key
+credentials*.json
+# OAuth YouTube (client_secret.json, token.json) — chỉ nằm trên máy chủ kênh
+.secrets/
+.claude/settings.local.json
+
+# --- Rác hệ thống / log ---
+*.log
+*.tmp
+.cache/
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# --- Trạng thái chạy của bảng tiến độ (cục bộ) ---
+.studio/

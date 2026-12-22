@@ -1,0 +1,57 @@
+{
+  "$id": "format.schema.json",
+  "title": "Kiểu phim",
+  "description": "formats/<format_id>/format.json — thông số kỹ thuật và các bước sản xuất của một kiểu phim (tầng giữa: lõi > kiểu phim > dự án). Luật riêng của kiểu phim ở formats/<format_id>/rules.md — chỉ thêm/siết luật lõi STUDIO_RULES.md. Trình hướng dẫn /new-project đọc name, description, x-suits, x-effort để giới thiệu kiểu phim cho người dùng.",
+  "type": "object",
+  "required": ["$schema", "schema_version", "format_id", "name", "status", "description", "storyboard_format", "aspect_ratio", "width", "height", "fps", "duration_sec", "loudness_lufs", "steps", "rules_file"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0" },
+    "format_id": { "type": "string", "pattern": "^[a-z][a-z0-9_]{1,40}$", "description": "Mã kiểu phim = tên thư mục formats/<mã>. Brief ghi ở trường format_id." },
+    "name": { "type": "string", "minLength": 1, "maxLength": 80, "description": "Tên hiển thị.", "examples": ["Short giải thích", "Video dài"] },
+    "status": { "enum": ["active", "experimental", "deprecated"], "description": "active = dùng được · experimental = đang làm thử · deprecated = không tạo tập mới." },
+    "description": { "type": "string", "description": "Một hai câu: kiểu phim này là gì." },
+    "x-suits": { "type": "string", "description": "Hợp với nội dung/kênh nào — trình hướng dẫn hiện cho người dùng chọn." },
+    "x-effort": { "type": "string", "description": "Khối lượng làm và duyệt ước tính (số ảnh, số chốt, thời gian)." },
+    "storyboard_format": { "enum": ["long", "short"], "description": "Giá trị format trong brief và 03_storyboard.json — renderer dùng để chọn vùng an toàn, cỡ chữ." },
+    "aspect_ratio": { "enum": ["16:9", "9:16"] },
+    "width": { "type": "integer", "minimum": 640 },
+    "height": { "type": "integer", "minimum": 360 },
+    "fps": { "const": 30, "description": "Khung hình là đơn vị gốc của timeline (STUDIO_RULES.md mục 6)." },
+    "duration_sec": {
+      "type": "object",
+      "description": "Thời lượng cho phép. Dự án có thể siết hẹp hơn trong rules.md (vd Shorts 63–65 giây).",
+      "required": ["min", "max"],
+      "additionalProperties": false,
+      "properties": {
+        "min": { "type": "number", "minimum": 1 },
+        "max": { "type": ["number", "null"], "minimum": 1, "description": "null = không giới hạn trên (dùng target_duration_sec của brief)." },
+        "default": { "type": ["number", "null"], "description": "Gợi ý cho brief khi dự án không quy định." }
+      }
+    },
+    "loudness_lufs": { "type": "number", "maximum": -6, "minimum": -30 },
+    "steps": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Các bước sản xuất theo thứ tự. Bước có gate phải được chủ kênh duyệt trước khi bước sau chạy. role = mã vai trò trong _workflows/roles.json (vai trò AI hoặc vai trò người).",
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "gate", "role", "output"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" },
+          "title": { "type": "string" },
+          "gate": { "type": ["string", "null"], "pattern": "^G[0-5]$", "description": "Chốt duyệt sau bước này (null = không có chốt riêng)." },
+          "role": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$", "description": "Mã vai trò AI (vd bien_kich) hoặc vai trò người (chu_kenh)." },
+          "alt_role": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$", "description": "Vai trò thay thế theo điều kiện (vd chế độ A dùng phan_tich_mau thay nghien_cuu)." },
+          "skill": { "type": ["string", "null"], "description": "Skill trong _workflows/skills/ (không có đuôi .md)." },
+          "command": { "type": ["string", "null"], "description": "Lệnh điều phối tương ứng (vd /research)." },
+          "output": { "type": "string", "description": "File/thư mục đầu ra trong thư mục tập." },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "rules_file": { "type": "string", "description": "Luật riêng của kiểu phim, đường dẫn tương đối từ thư mục kiểu phim.", "examples": ["rules.md"] }
+  }
+}

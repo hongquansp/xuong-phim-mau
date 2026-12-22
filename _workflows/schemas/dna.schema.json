@@ -1,0 +1,205 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dna.schema.json",
+  "title": "DNA video mẫu — công thức nhịp độ & bố cục",
+  "description": "Bản trừu tượng hóa CÁCH LÀM của một video thành công, để tái sử dụng. Không chứa lời thoại nguyên văn của video mẫu. Tạo bởi skill 01.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "dna_id", "source", "analyzed_at", "analysis_inputs", "format", "niche", "hook", "pacing", "structure", "transitions", "verbal_bridges", "text_layout", "visual_psychology", "audio", "retention_devices", "template_type_mix", "reusable_rules", "do_not_copy", "confidence"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0" },
+    "dna_id": { "type": "string", "pattern": "^dna_[a-z0-9_]+$", "description": "Trùng tên file (không đuôi .json)" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["url", "title", "channel", "duration_sec", "views", "published_at", "language"],
+      "properties": {
+        "url": { "type": "string", "pattern": "^https://(www\\.|m\\.)?(youtube\\.com|youtu\\.be)/" },
+        "title": { "type": "string" },
+        "channel": { "type": "string" },
+        "duration_sec": { "type": "number", "minimum": 1 },
+        "views": { "type": ["integer", "null"], "description": "Lượt xem tại thời điểm phân tích; null nếu không rõ" },
+        "published_at": { "type": ["string", "null"] },
+        "language": { "type": "string" }
+      }
+    },
+    "analyzed_at": { "type": "string", "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+    "analysis_inputs": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["mechanical_summary", "watched_video_directly", "keyframes_used", "transcript_used", "model"],
+      "properties": {
+        "mechanical_summary": { "type": ["string", "null"], "description": "Đường dẫn tới mechanical_summary.json, null nếu không có" },
+        "watched_video_directly": { "type": "boolean" },
+        "keyframes_used": { "type": "boolean" },
+        "transcript_used": { "type": "boolean" },
+        "model": { "type": "string" }
+      }
+    },
+    "format": { "enum": ["long", "short"] },
+    "niche": { "type": "string" },
+    "hook": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["window_sec", "hook_type", "promise_abstract", "first_frame", "beats"],
+      "properties": {
+        "window_sec": { "type": "number", "minimum": 1, "maximum": 60 },
+        "hook_type": { "enum": ["question", "bold_claim", "result_first", "story_cold_open", "contrarian", "stakes", "demo", "mixed"] },
+        "promise_abstract": { "type": "string", "description": "Lời hứa của video, viết ở dạng công thức trừu tượng, không trích lời" },
+        "first_frame": { "type": "string", "description": "Khung hình đầu tiên cho thấy gì, vì sao giữ mắt" },
+        "beats": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["t_start", "t_end", "visual", "verbal_function", "on_screen_text_style", "device"],
+            "properties": {
+              "t_start": { "type": "number", "minimum": 0 },
+              "t_end": { "type": "number", "minimum": 0 },
+              "visual": { "type": "string" },
+              "verbal_function": { "type": "string", "description": "Chức năng của lời ở beat này (vd: đặt cược, gây tò mò) — KHÔNG chép lời" },
+              "on_screen_text_style": { "type": ["string", "null"] },
+              "device": { "type": "string", "description": "Thủ thuật tâm lý: curiosity gap, pattern interrupt, stakes, social proof…" }
+            }
+          }
+        }
+      }
+    },
+    "pacing": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["measured", "avg_shot_sec", "median_shot_sec", "cuts_per_min", "hook_cuts_per_min", "by_segment", "speech_rate_sps"],
+      "properties": {
+        "measured": { "type": "boolean", "description": "true nếu số liệu nhịp lấy từ bóc tách cơ học; false nếu ước lượng bằng mắt" },
+        "avg_shot_sec": { "type": "number", "minimum": 0 },
+        "median_shot_sec": { "type": ["number", "null"], "minimum": 0 },
+        "cuts_per_min": { "type": "number", "minimum": 0 },
+        "hook_cuts_per_min": { "type": "number", "minimum": 0 },
+        "by_segment": {
+          "type": "array",
+          "minItems": 3,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["from_pct", "to_pct", "cuts_per_min", "note"],
+            "properties": {
+              "from_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+              "to_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+              "cuts_per_min": { "type": "number", "minimum": 0 },
+              "note": { "type": "string" }
+            }
+          }
+        },
+        "speech_rate_sps": { "type": ["number", "null"], "description": "Âm tiết (hoặc từ) mỗi giây của giọng đọc" }
+      }
+    },
+    "structure": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["section", "from_pct", "to_pct", "purpose", "retention_device"],
+        "properties": {
+          "section": { "type": "string" },
+          "from_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "to_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "purpose": { "type": "string" },
+          "retention_device": { "type": "string" }
+        }
+      }
+    },
+    "transitions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["type", "share_pct", "use_when"],
+        "properties": {
+          "type": { "type": "string" },
+          "share_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+          "use_when": { "type": "string" }
+        }
+      }
+    },
+    "verbal_bridges": {
+      "type": "array",
+      "description": "Nghệ thuật chuyển ý bằng lời, viết dạng mẫu trừu tượng (vd: 'Câu hỏi bắc cầu: nêu hệ quả rồi hỏi vì sao')",
+      "items": { "type": "string" }
+    },
+    "text_layout": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["density", "max_words_per_card", "positions", "style", "emphasis_logic"],
+      "properties": {
+        "density": { "enum": ["none", "low", "medium", "high"] },
+        "max_words_per_card": { "type": "integer", "minimum": 0 },
+        "positions": { "type": "array", "items": { "type": "string" } },
+        "style": { "type": "string" },
+        "emphasis_logic": { "type": "string" }
+      }
+    },
+    "visual_psychology": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["music_style", "music_changes", "sfx_density", "sfx_types", "silence_use"],
+      "properties": {
+        "music_style": { "type": "string" },
+        "music_changes": { "type": "string" },
+        "sfx_density": { "enum": ["none", "low", "medium", "high"] },
+        "sfx_types": { "type": "array", "items": { "type": "string" } },
+        "silence_use": { "type": "string" },
+        "voice_profile": {
+          "type": ["string", "null"],
+          "description": "Giọng đọc của video mẫu: giới tính, độ tuổi ước lượng, cao độ, tốc độ, năng lượng, cảm xúc, cách nhấn/ngắt, giọng người thật hay TTS — để chọn giọng AI cùng PHONG CÁCH (không nhân bản giọng)"
+        }
+      }
+    },
+    "retention_devices": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "at_pct", "how"],
+        "properties": {
+          "name": { "type": "string" },
+          "at_pct": { "type": ["number", "null"], "minimum": 0, "maximum": 100 },
+          "how": { "type": "string" }
+        }
+      }
+    },
+    "template_type_mix": {
+      "type": "object",
+      "description": "Tỉ lệ % thời lượng ước tính theo template_type của xưởng (tổng ≈ 100)",
+      "additionalProperties": false,
+      "properties": {
+        "hook_title": { "type": "number", "minimum": 0, "maximum": 100 },
+        "broll_fullscreen": { "type": "number", "minimum": 0, "maximum": 100 },
+        "talking_point": { "type": "number", "minimum": 0, "maximum": 100 },
+        "stat_callout": { "type": "number", "minimum": 0, "maximum": 100 },
+        "quote_card": { "type": "number", "minimum": 0, "maximum": 100 },
+        "split_compare": { "type": "number", "minimum": 0, "maximum": 100 },
+        "list_reveal": { "type": "number", "minimum": 0, "maximum": 100 },
+        "timeline": { "type": "number", "minimum": 0, "maximum": 100 },
+        "screen_demo": { "type": "number", "minimum": 0, "maximum": 100 },
+        "chapter_card": { "type": "number", "minimum": 0, "maximum": 100 },
+        "outro_cta": { "type": "number", "minimum": 0, "maximum": 100 }
+      }
+    },
+    "reusable_rules": { "type": "array", "minItems": 7, "items": { "type": "string", "minLength": 10 } },
+    "do_not_copy": { "type": "array", "minItems": 3, "items": { "type": "string" } },
+    "confidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["level", "limitations"],
+      "properties": {
+        "level": { "enum": ["low", "medium", "high"] },
+        "limitations": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

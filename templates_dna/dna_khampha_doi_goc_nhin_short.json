@@ -1,0 +1,289 @@
+{
+  "$schema": "../_workflows/schemas/dna.schema.json",
+  "schema_version": "1.0",
+  "dna_id": "dna_khampha_doi_goc_nhin_short",
+  "source": {
+    "url": "https://www.youtube.com/shorts/_nM_kaAX28Q",
+    "title": "Hóa ra chỉ cần đổi góc nhìn về động vật là sẽ thấy con nào cũng kỳ lạ. #hamanungniu #shorts",
+    "channel": "Hà Mã Nũng Nịu",
+    "duration_sec": 54.27,
+    "views": 19763361,
+    "published_at": "2026-07-24",
+    "language": "vi"
+  },
+  "analyzed_at": "2026-11-26",
+  "analysis_inputs": {
+    "mechanical_summary": "(đã xóa cùng tập ep01_mui_mua ngày 2026-12-05 theo yêu cầu chủ kênh — DNA vẫn dùng được)",
+    "watched_video_directly": true,
+    "keyframes_used": true,
+    "transcript_used": true,
+    "model": "Gemini Carbon"
+  },
+  "format": "short",
+  "niche": "Khám phá & Khoa học đời thường",
+  "hook": {
+    "window_sec": 15.57,
+    "hook_type": "contrarian",
+    "promise_abstract": "Xem hết sẽ thấy những sự vật tưởng đã quá quen thuộc lập tức hóa kỳ lạ và ngược hẳn định kiến chỉ bằng cách đổi góc quan sát.",
+    "first_frame": "Cận cảnh góc siêu rộng sát đầu chủ thể đang lắc mạnh về phía ống kính (chiếm >60% khung dọc), tạo biến dạng tỷ lệ kỳ quặc và ánh mắt trực diện giữ chân ngay giây 0.0.",
+    "beats": [
+      {
+        "t_start": 0.0,
+        "t_end": 1.63,
+        "visual": "Cận cảnh góc rộng biến dạng chủ thể thò đầu khỏi chuồng gỗ lắc sát camera, nền nâu ấm.",
+        "verbal_function": "Đặt giả thuyết mở đầu về việc thay đổi góc quan sát đối với sự vật quen thuộc.",
+        "on_screen_text_style": "Thẻ nền xanh dương bo góc ở 1/3 dưới, chữ trắng đậm không chân, 8 từ.",
+        "device": "pattern interrupt + visual incongruity"
+      },
+      {
+        "t_start": 1.63,
+        "t_end": 3.4,
+        "visual": "Trung cảnh bàn tay cầm sinh vật dẹt nhìn nghiêng trước nền biển hoàng hôn, tạo ảo giác khuôn mặt.",
+        "verbal_function": "Hoàn tất lời hứa: khẳng định người xem sẽ thấy một thực tế hoàn toàn khác biệt.",
+        "on_screen_text_style": "Thẻ nền xanh bo góc ở 1/3 dưới, chữ trắng đậm, 8 từ.",
+        "device": "curiosity gap + pareidolia"
+      },
+      {
+        "t_start": 3.4,
+        "t_end": 4.37,
+        "visual": "Toàn cảnh dọc đối tượng ví dụ 1 dậm chân nhanh tại chỗ trong khung sắt ngoài trời nắng.",
+        "verbal_function": "Đưa ngay ví dụ cụ thể đầu tiên để kiểm chứng mệnh đề, không dẫn nhập rườm rà.",
+        "on_screen_text_style": "Thẻ nền xanh bo góc ở 1/3 dưới, chữ trắng đậm, 5 từ.",
+        "device": "instant example"
+      },
+      {
+        "t_start": 4.37,
+        "t_end": 6.4,
+        "visual": "Toàn cảnh trực diện đối tượng màu trắng phi thẳng vào ống kính trên cỏ xanh, phóng cận nhẹ ở giây 5.27.",
+        "verbal_function": "Xác lập góc nhìn chuẩn mực số 1 theo đúng ấn tượng quen thuộc của số đông.",
+        "on_screen_text_style": "Hai thẻ nối tiếp ở 1/3 dưới, chữ trắng đậm, mỗi thẻ 4 từ.",
+        "device": "expectation setup"
+      },
+      {
+        "t_start": 6.4,
+        "t_end": 8.07,
+        "visual": "Trung cảnh trực diện đối tượng nâu cơ bắp phi mạnh trên đồng cỏ xanh.",
+        "verbal_function": "Củng cố ấn tượng tích cực và mạnh mẽ nhằm đẩy cao kỳ vọng trước cú lật.",
+        "on_screen_text_style": "Thẻ nền xanh ở 1/3 dưới, chữ trắng đậm, 7 từ.",
+        "device": "baseline reinforcement"
+      },
+      {
+        "t_start": 8.07,
+        "t_end": 12.27,
+        "visual": "Toàn cảnh ngang đối tượng đen phi dọc bãi biển dưới trời xanh; chuyển sang vế treo ở giây 10.8.",
+        "verbal_function": "Bổ sung góc nhìn chuẩn mực số 2 rồi lập tức bỏ lửng câu điều kiện ở góc nhìn thứ 3.",
+        "on_screen_text_style": "Hai thẻ nối tiếp (7 từ sang 6 từ kết bằng dấu ba chấm) ở 1/3 dưới.",
+        "device": "rule of three + open loop"
+      },
+      {
+        "t_start": 12.27,
+        "t_end": 13.7,
+        "visual": "Góc POV ban đêm từ xe kéo nhìn sát phần thân sau lắc lư liên hồi trên đường nhựa.",
+        "verbal_function": "Ngắt thoại hoàn toàn, thả nhạc sôi động hài hước để hình ảnh tự đóng vai trò câu trả lời.",
+        "on_screen_text_style": "Giữ nguyên thẻ chữ bỏ lửng 6 từ từ cảnh trước.",
+        "device": "expectation subversion + audio drop"
+      },
+      {
+        "t_start": 13.7,
+        "t_end": 15.57,
+        "visual": "Cắt nối sang góc POV ban ngày cùng bố cục nhìn từ phía sau, tắt chữ ở giây 15.0.",
+        "verbal_function": "Duy trì khoảng nghỉ thoại cho người xem thưởng thức trọn vẹn mini-payoff đầu tiên.",
+        "on_screen_text_style": "Thẻ chữ 6 từ ở nửa đầu rồi tắt hẳn để trống khung hình.",
+        "device": "mini-payoff"
+      }
+    ]
+  },
+  "pacing": {
+    "measured": true,
+    "avg_shot_sec": 2.17,
+    "median_shot_sec": 1.7,
+    "cuts_per_min": 26.5,
+    "hook_cuts_per_min": 32.0,
+    "by_segment": [
+      {
+        "from_pct": 0,
+        "to_pct": 5,
+        "cuts_per_min": 22.1,
+        "note": "Mở lời hứa bằng 2 cảnh thị giác lạ mắt (~1.7s/cảnh) để chặn thao tác vuốt."
+      },
+      {
+        "from_pct": 5,
+        "to_pct": 25,
+        "cuts_per_min": 33.2,
+        "note": "Tăng tốc cực đại qua chuỗi cảnh dựng kỳ vọng và tung cú lật đầu tiên."
+      },
+      {
+        "from_pct": 25,
+        "to_pct": 50,
+        "cuts_per_min": 31.0,
+        "note": "Giữ nhịp cao qua phần trả thưởng 1 và toàn bộ vòng lặp đối lập của ví dụ 2."
+      },
+      {
+        "from_pct": 50,
+        "to_pct": 75,
+        "cuts_per_min": 31.0,
+        "note": "Duy trì áp lực cắt nhanh qua 2 ví dụ liên tiếp đọc liền mạch không chèn nhạc ngắt."
+      },
+      {
+        "from_pct": 75,
+        "to_pct": 95,
+        "cuts_per_min": 16.6,
+        "note": "Giảm một nửa tần suất cắt để lấy đà cho ví dụ cuối và mở vào cảnh cao trào dài."
+      },
+      {
+        "from_pct": 95,
+        "to_pct": 100,
+        "cuts_per_min": 0.0,
+        "note": "Không cắt cảnh; giữ trọn cú máy tốc độ cao đến hết video để kích thích xem lặp."
+      }
+    ],
+    "speech_rate_sps": 4.02
+  },
+  "structure": [
+    {
+      "section": "Hook — Mệnh đề đổi góc nhìn",
+      "from_pct": 0,
+      "to_pct": 6,
+      "purpose": "Phá phản xạ lướt bằng hình ảnh gây lú và chốt lời hứa trong 3.4 giây đầu.",
+      "retention_device": "Pattern interrupt thị giác + khoảng trống tò mò"
+    },
+    {
+      "section": "Vòng lặp 1 — Chuẩn mực vs. Cú lật đầu tiên",
+      "from_pct": 6,
+      "to_pct": 29,
+      "purpose": "Chứng minh lời hứa ngay lập tức bằng cấu trúc 2 góc quen thuộc + 1 góc khuất hài hước.",
+      "retention_device": "Open loop bỏ lửng câu + mini-payoff bằng nhạc"
+    },
+    {
+      "section": "Vòng lặp 2 — Leo thang độ tương phản",
+      "from_pct": 29,
+      "to_pct": 48,
+      "purpose": "Đẩy biên độ đối lập mạnh hơn (nguy hiểm trên mặt nước vs. ngớ ngẩn dưới mặt nước).",
+      "retention_device": "Tương phản thị giác cực đại + ngắt thoại thả nhạc"
+    },
+    {
+      "section": "Vòng lặp 3 & 4 — Biến tấu đảo chiều kép",
+      "from_pct": 48,
+      "to_pct": 74,
+      "purpose": "Ghép cặp đối xứng (thanh cao hóa vụng về và ngược lại) đọc liền mạch để chống đoán trước.",
+      "retention_device": "Phá nhịp công thức (pattern variation) giữa video"
+    },
+    {
+      "section": "Vòng lặp 5 — Cao trào kết mở không CTA",
+      "from_pct": 74,
+      "to_pct": 100,
+      "purpose": "Dựng sự chậm chạp cực điểm rồi bung cảnh tốc độ cao mãn nhãn suốt 8.9 giây cuối.",
+      "retention_device": "Climax payoff dài + kết đột ngột nối vòng lặp (seamless loop)"
+    }
+  ],
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "share_pct": 92,
+      "use_when": "Chuyển cảnh thẳng đúng phách chữ cuối vế hoặc ngay khoảnh khắc đổi từ kỳ vọng sang cú lật."
+    },
+    {
+      "type": "match_action_or_punch_in",
+      "share_pct": 8,
+      "use_when": "Nối hai góc quay cùng hướng chuyển động hoặc phóng cận nhẹ để nhấn mạnh cao trào thị giác."
+    }
+  ],
+  "verbal_bridges": [
+    "Mệnh đề khái quát -> Kiểm chứng tức thì: Nêu quy luật nghịch lý trong 1 câu ngắn rồi nối thẳng sang ví dụ đầu tiên không cần lời dẫn.",
+    "Tam đoạn luận 2 thuận 1 nghịch bỏ lửng: Nêu ấn tượng ở góc quen 1, củng cố ở góc quen 2, rồi mở câu điều kiện ở góc khuất và ngắt lời.",
+    "Đối lập bề nổi - phần chìm: Mô tả cảm giác quen thuộc ở môi trường thường thấy, sau đó lật sang môi trường ẩn khuất bằng liên từ đối lập.",
+    "Bắc cầu đồng dạng/đối xứng siêu ngắn: Dùng cụm 3-5 âm tiết móc xích thuộc tính vừa kết thúc của ý trước sang chủ thể kế tiếp."
+  ],
+  "text_layout": {
+    "density": "medium",
+    "max_words_per_card": 10,
+    "positions": [
+      "lower_third_center"
+    ],
+    "style": "Thẻ nền đặc bo tròn góc đặt cố định 1/3 dưới, chữ không chân màu trắng in đậm 1-2 dòng, không hiệu ứng nhảy từng từ.",
+    "emphasis_logic": "Chia thẻ ngắn 4-8 từ khớp từng cụm hơi; dùng dấu ba chấm ở cuối thẻ treo mở vòng lặp và tắt toàn bộ chữ trong các đoạn payoff không lời."
+  },
+  "visual_psychology": [
+    "Tiêu cự góc rộng đặt sát chủ thể chuyển động ở giây 0.0 làm biến dạng tỷ lệ -> buộc não dừng thao tác vuốt để nhận diện.",
+    "Ghép liền kề góc máy tôn vinh (ngang tầm/thấp) với góc máy phơi bày sự vụng về (trên cao/dưới nước) -> tạo cú sốc nhận thức không cần lời giải thích.",
+    "Xóa sạch phụ đề ở các đoạn cao trào hành động -> giải phóng tải nhận thức để mắt tập trung trọn vẹn vào bằng chứng hình ảnh.",
+    "Đổi trục chuyển động liên tục giữa các cảnh (lao vào camera, chạy ngang, lắc dọc, đứng tĩnh, phóng vọt) -> làm mới kích thích thị giác mỗi 2 giây.",
+    "Dùng 100% cảnh quay bằng chứng toàn màn hình thay vì người nói hay đồ họa tĩnh -> củng cố niềm tin tức thì theo nguyên tắc nói gì thấy nấy."
+  ],
+  "audio": {
+    "music_style": "Nhạc nền điện tử nhẹ dìm sâu dưới giọng đọc khi dẫn chuyện; bùng sang nhạc meme/hài hước hoặc Eurobeat tốc độ cao ở các điểm lật.",
+    "music_changes": "Đổi nhạc 4 lần (đo khi nghe trực tiếp): luân phiên giữa nền dẫn chuyện nhỏ và 3 cú drop nhạc tương phản tại 12.0s, 20.6s và 45.4s.",
+    "sfx_density": "low",
+    "sfx_types": [
+      "music_drop_sting",
+      "ambient_water_splash"
+    ],
+    "silence_use": "Không dùng im lặng tuyệt đối (-12.6 LUFS, silence_ratio 0.0), mà ngắt hẳn giọng đọc 3.7-8.9 giây sau câu treo để nhạc và hình làm punchline.",
+    "voice_profile": "Giọng nam trẻ-trung niên trẻ (~24-30 tuổi, miền Bắc chuẩn), nhiều khả năng là TTS AI chất lượng cao (âm sắc sạch, đều, không tiếng lấy hơi); cao độ trung-trầm sáng (light baritone); tốc độ đo chung 4.02 âm tiết/giây (đọc thực tế ~4.3-4.7 âm tiết/giây khi có thoại); năng lượng khá (6.5-7/10), cảm xúc điềm tĩnh kiểu tỉnh rụi gợi tò mò (deadpan storytelling); ngắt nhịp gọn theo cụm 4-8 âm tiết, nâng nhẹ cao độ và dừng đột ngột ở cuối câu điều kiện bỏ lửng trước cú lật."
+  },
+  "retention_devices": [
+    {
+      "name": "Visual Pattern Interrupt",
+      "at_pct": 0,
+      "how": "Mở khung hình đầu bằng góc cận biến dạng và chuyển động lắc mạnh sát ống kính để chặn thao tác vuốt."
+    },
+    {
+      "name": "Incomplete Conditional Open Loop",
+      "at_pct": 22,
+      "how": "Dừng lời đọc ngay giữa câu điều kiện bỏ lửng (lặp lại ở 22%, 38%, 84%) buộc người xem chờ hình ảnh giải đáp."
+    },
+    {
+      "name": "Audio Drop Musical Punchline",
+      "at_pct": 38,
+      "how": "Cắt giọng đọc đột ngột và đẩy nhạc hài/cao trào lên mức chủ đạo để trả thưởng cảm xúc trong 3.5-5.3 giây."
+    },
+    {
+      "name": "Mid-Video Formula Variation",
+      "at_pct": 68,
+      "how": "Đảo chiều công thức (từ vụng về sang thanh nhã) và đọc liền mạch qua 2 ý không ngắt nhạc để chống đoán trước."
+    },
+    {
+      "name": "No-CTA Climax Loop",
+      "at_pct": 84,
+      "how": "Dành 8.9 giây cuối cho một cảnh tốc độ cao không lời thoại và kết đột ngột trên đỉnh nhạc để tăng tỷ lệ xem lặp."
+    }
+  ],
+  "template_type_mix": {
+    "hook_title": 6,
+    "broll_fullscreen": 76,
+    "talking_point": 10,
+    "stat_callout": 0,
+    "quote_card": 0,
+    "split_compare": 8,
+    "list_reveal": 0,
+    "timeline": 0,
+    "screen_demo": 0,
+    "chapter_card": 0,
+    "outro_cta": 0
+  },
+  "reusable_rules": [
+    "Khung hình 0.0s phải có chuyển động hoặc góc cận bất thường chiếm >= 50% khung dọc, cắt cảnh đầu tiên ở 1.5-1.8s và chốt lời hứa trước 3.5s.",
+    "Đi thẳng vào bằng chứng hoặc ví dụ cụ thể ngay giây 3.4-4.0, loại bỏ hoàn toàn câu chào hỏi và giới thiệu kênh ở đầu video.",
+    "Duy trì nhịp cắt 30-33 lần/phút (trung bình 1.7-2.0s/cảnh) trong 75% thời lượng đầu; không để cảnh dẫn chuyện thường nào dài quá 3.5s.",
+    "Triển khai mỗi luận điểm theo nhịp 2 thuận - 1 nghịch: 2 cảnh ngắn dựng kỳ vọng quen thuộc rồi lật nhận thức ở cảnh thứ 3.",
+    "Ở các điểm lật lớn, kết câu dẫn bằng mệnh đề bỏ lửng nâng nhẹ cao độ cuối câu rồi ngắt giọng đọc 2.5-5.0s để hình và nhạc tự trả lời.",
+    "Đặt điểm tái kích thích (re-hook) mỗi 9-12 giây bằng cú đảo chiều thị giác hoặc đổi sắc thái nhạc nền đột ngột.",
+    "Tại mốc 60-75% thời lượng, biến tấu nhịp một lần (đọc nối liền hoặc đảo chiều ngược lại) để phá sự đoán trước trước khi vào cao trào cuối.",
+    "Giữ mỗi thẻ chữ <= 8-10 từ cố định ở 1/3 dưới màn hình, đổi theo cụm hơi 1.5-2.5s và tắt sạch chữ trong các cảnh payoff thị giác mạnh.",
+    "Hạ tần suất cắt xuống <= 16 lần/phút ở 15-20% cuối video để giữ một cảnh cao trào dài 5-8s (nếu thêm CTA cuối thì gói gọn <= 3s ngay sau đó)."
+  ],
+  "do_not_copy": [
+    "Tên kênh, hashtag #hamanungniu và mọi dấu hiệu nhận diện thương hiệu của kênh Hà Mã Nũng Nịu.",
+    "Câu mở đầu nguyên văn và toàn bộ lời thoại, kịch bản ví dụ về 5 loài động vật trong video gốc.",
+    "Thiết kế hộp phụ đề viên thuốc nền xanh dương đặc (#0D8BF2) chữ trắng vốn là nhận diện cố định của kênh mẫu.",
+    "Các đoạn nhạc meme/Eurobeat có bản quyền (nhạc Hoa remix, kèn hài, Deja Vu) và toàn bộ footage động vật gốc.",
+    "Nhân bản (voice clone) giọng đọc gốc — chỉ học tốc độ, nhịp ngắt và cách treo câu để tinh chỉnh giọng AI riêng."
+  ],
+  "confidence": {
+    "level": "high",
+    "limitations": [
+      "Phụ đề nguồn là auto-caption tiếng Việt nên có sai sót nhỏ ở câu đầu; tốc độ 4.02 âm tiết/giây tính trên các đoạn có phụ đề.",
+      "Video mẫu thuần giải trí trực quan (không có số liệu khoa học hay CTA cuối); khi áp sang tập khoa học như ep01_mui_mua cần chèn khéo thẻ số liệu ngắn mà không làm chậm nhịp."
+    ]
+  }
+}

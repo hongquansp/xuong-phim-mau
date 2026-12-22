@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "storyboard.schema.json",
+  "title": "Storyboard — YouTube_Project",
+  "description": "Timeline từng cảnh của một tập, khớp khung hình 30fps với âm thanh. start_frame/duration_frames là gốc; start_sec/duration_sec = khung ÷ 30 (làm tròn 3 chữ số). Kiểm bằng: node _workflows/bin/studio.mjs validate <file>",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["$schema", "schema_version", "episode_id", "mode", "format", "fps", "width", "height", "timing_source", "audio", "gate", "scenes"],
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0" },
+    "episode_id": { "type": "string", "pattern": "^ep\\d{2,3}_[a-z0-9_]+$" },
+    "mode": { "enum": ["A_remodel", "B_original"] },
+    "dna_ref": { "type": ["string", "null"], "pattern": "^templates_dna/dna_[a-z0-9_]+\\.json$" },
+    "format": { "enum": ["long", "short"], "description": "long = 16:9; short = 9:16, tối đa 180 giây" },
+    "fps": { "const": 30 },
+    "width": { "type": "integer", "minimum": 640 },
+    "height": { "type": "integer", "minimum": 360 },
+    "theme": { "type": "string", "description": "Tên theme Remotion (màu, font). Mặc định: default" },
+    "subtitle_style": { "enum": ["phrase", "karaoke"], "default": "phrase", "description": "Kiểu phụ đề: phrase = cả cụm trắng (mặc định) · karaoke = từ đang đọc sáng vàng và nảy nhẹ. Cảnh ghi đè bằng template_props.subtitle_style (studio_remotion/src/components/Subtitles.tsx)" },
+    "timing_source": { "enum": ["measured", "estimated"], "description": "measured = đo từ file thu âm thật; estimated = ước lượng từ kịch bản (chỉ để lên kế hoạch, không render bản cuối)" },
+    "audio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["voice_file", "voice_frames", "total_frames", "total_duration_sec", "music_file", "lufs_target"],
+      "properties": {
+        "voice_file": { "type": ["string", "null"], "description": "Đường dẫn tương đối từ thư mục tập, vd: assets/voice/voice_full.wav" },
+        "voice_frames": { "type": "integer", "minimum": 0, "description": "Độ dài giọng đọc (khung), lấy từ audio_timing.json" },
+        "total_frames": { "type": "integer", "minimum": 1, "description": "Tổng timeline (khung) = tổng duration_frames của mọi cảnh; ≥ voice_frames (có thể cộng đuôi outro)" },
+        "total_duration_sec": { "type": "number", "minimum": 0 },
+        "music_file": { "type": ["string", "null"] },
+        "music_gain_db": { "type": "number", "minimum": -12, "maximum": 12, "description": "Tùy chọn: nâng/hạ cả nhạc nền so với mức chuẩn của khuôn dựng (thêm 2026-12-14, ep28)" },
+        "lufs_target": { "const": -14 }
+      }
+    },
+    "gate": { "$ref": "#/$defs/gate" },
+    "scenes": { "type": "array", "minItems": 1, "items": { "$ref": "#/$defs/scene" } }
+  },
+  "$defs": {
+    "gate": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["gate", "status", "approved_by", "approved_at", "notes"],
+      "properties": {
+        "gate": { "const": "G3" },
+        "status": { "enum": ["draft", "review", "approved", "changes_requested"] },
+        "approved_by": { "type": ["string", "null"] },
+        "approved_at": { "type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$" },
+        "notes": { "type": "string" }
+      }
+    },
+    "scene": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["scene_id", "chapter", "script_ref", "start_frame", "duration_frames", "start_sec", "duration_sec", "template_type", "template_props", "voice_text", "on_screen_text", "visual_asset_prompt", "asset", "camera_motion", "sfx_cue", "transition_in"],
+      "properties": {
+        "scene_id": { "type": "string", "pattern": "^S\\d{3}$" },
+        "chapter": { "type": "string", "minLength": 1, "maxLength": 60, "description": "Nhãn chương nội bộ (cột Chương của kịch bản) — dùng để tính chapters YouTube" },
+        "script_ref": { "type": "string", "pattern": "^B\\d{2,3}$", "description": "ID khối thoại trong 02_script_voice.md" },
+        "start_frame": { "type": "integer", "minimum": 0 },
+        "duration_frames": { "type": "integer", "minimum": 15 },
+        "start_sec": { "type": "number", "minimum": 0 },
+        "duration_sec": { "type": "number", "minimum": 0.5 },
+        "template_type": {
+          "enum": ["hook_title", "broll_fullscreen", "talking_point", "stat_callout", "quote_card", "split_compare", "list_reveal", "timeline", "screen_demo", "chapter_card", "outro_cta", "battle_map", "anim_scene", "rubik_cube"],
+          "description": "Ánh xạ sang React Component trong studio_remotion — xem skill 05"
+        },
+        "template_props": { "type": "object", "description": "Dữ liệu riêng của template (xem bảng props trong skill 05). {} nếu không cần" },
+        "voice_text": { "type": "string", "description": "Đoạn lời đọc rơi vào cảnh này (nguyên văn từ kịch bản). Chuỗi rỗng nếu cảnh im lặng" },
+        "on_screen_text": { "type": ["string", "null"], "maxLength": 80 },
+        "visual_asset_prompt": { "type": ["string", "null"], "description": "Prompt tạo ảnh/video (tiếng Anh). null chỉ khi asset.kind = text_only" },
+        "asset": { "$ref": "#/$defs/asset" },
+        "camera_motion": {
+          "enum": ["static", "slow_zoom_in", "slow_zoom_out", "punch_in", "pan_left", "pan_right", "pan_up", "pan_down", "ken_burns", "parallax", "shake_light"]
+        },
+        "sfx_cue": {
+          "type": ["object", "null"],
+          "additionalProperties": false,
+          "required": ["name", "offset_frames", "gain_db"],
+          "properties": {
+            "name": { "type": "string", "pattern": "^[a-z0-9_]+$", "description": "Tên file trong assets/sfx/ (không đuôi)" },
+            "offset_frames": { "type": "integer", "minimum": 0 },
+            "gain_db": { "type": "number", "maximum": 0 }
+          }
+        },
+        "transition_in": { "enum": ["cut", "crossfade", "whip", "zoom_through", "slide_left", "slide_up", "glitch", "fade_from_black"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "generator", "file", "status", "negative_prompt", "aspect_ratio", "source_license"],
+      "properties": {
+        "kind": { "enum": ["ai_image", "ai_video", "stock", "screen_capture", "own_footage", "text_only"] },
+        "generator": { "enum": ["nano_banana_2", "veo", "flow", "none", "other"] },
+        "file": { "type": ["string", "null"], "description": "Đường dẫn tương đối từ thư mục tập, vd: assets/broll/S001.png. Nhiều cảnh có thể dùng chung một file" },
+        "status": { "enum": ["todo", "generated", "approved", "rejected"] },
+        "negative_prompt": { "type": ["string", "null"] },
+        "aspect_ratio": { "enum": ["16:9", "9:16", "1:1", "4:5"] },
+        "source_license": { "type": ["string", "null"], "description": "Bắt buộc với stock/nhạc có giấy phép: tên nguồn + loại giấy phép" }
+      }
+    }
+  }
+}

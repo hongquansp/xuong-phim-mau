@@ -1,0 +1,22 @@
+{
+  "name": "studio-remotion",
+  "private": true,
+  "description": "Dựng video từ episodes/<ep_id>/03_storyboard.json bằng Remotion",
+  "scripts": {
+    "studio": "node scripts/render.mjs --studio",
+    "gallery": "remotion studio src/index.ts",
+    "render": "node scripts/render.mjs",
+    "check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.542",
+    "@remotion/google-fonts": "4.0.542",
+    "react": "19.2.9",
+    "react-dom": "19.2.9",
+    "remotion": "4.0.542"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.17",
+    "typescript": "5.9.3"
+  }
+}

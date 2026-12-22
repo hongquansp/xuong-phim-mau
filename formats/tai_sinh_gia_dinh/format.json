@@ -1,0 +1,124 @@
+{
+  "$schema": "../../_workflows/schemas/format.schema.json",
+  "schema_version": "1.0",
+  "format_id": "tai_sinh_gia_dinh",
+  "name": "Tái sinh giả định (hoạt hình kể chuyện)",
+  "status": "experimental",
+  "description": "Truyện giả định ngôi thứ hai, ngang 16:9, 7–22 phút (tập thử 10 phút): 'bạn' là người lớn giỏi một nghề, tỉnh dậy trong thân mình lúc còn đi học (hoặc trong một đứa trẻ/học sinh ở một thời đã qua), dùng kỹ năng nghề để sửa một chuyện đáng tiếc khi người lớn không tin lời một đứa học sinh; kết bằng đoạn dữ kiện thật. Hoạt hình theo phong cách của dự án: nền không nhân vật + nhân vật tách lớp + thẻ thông tin dựng bằng code; một người dẫn.",
+  "x-suits": "Giả định 'nếu bạn quay lại năm đi học với bộ óc của một nghề'; giả định lịch sử 'nếu bạn là một đứa trẻ ở năm X với kiến thức hôm nay'. Mỗi tập phải có kỹ năng nghề và dữ kiện thật kiểm chứng được.",
+  "x-effort": "Tập 10 phút: ~2.900 âm tiết lời dẫn (~12.500 ký tự ElevenLabs), ~100 cảnh dựng từ ~25–35 ảnh nền + ~30–40 ảnh nhân vật tách lớp (Codex) và thẻ thông tin dựng bằng code; 6 chốt G0–G5. Chủ kênh nhận kiểu phim 2026-12-20; nghiên cứu gốc: _workflows/plans/2026-12-20_kieu-phim-tai-sinh-gia-dinh/README.md.",
+  "storyboard_format": "long",
+  "aspect_ratio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_sec": {
+    "min": 420,
+    "max": 1320,
+    "default": 600
+  },
+  "loudness_lufs": -14,
+  "steps": [
+    {
+      "id": "brief",
+      "title": "Brief: nghề, năm học và thời quay về, chuyện đáng tiếc, ngày định mệnh",
+      "gate": "G0",
+      "role": "nguoi_san_xuat",
+      "skill": null,
+      "command": "/new-ep",
+      "output": "00_input_brief.md",
+      "note": "Brief ghi rõ khác tập trước ở đâu (nghề, nỗi tiếc, cao trào, bối cảnh) — rules.md mục 3"
+    },
+    {
+      "id": "nghien_cuu",
+      "title": "Nghiên cứu: kỹ năng nghề thật, đời sống đúng thời, dữ kiện thật cho đoạn cuối",
+      "gate": "G1",
+      "role": "nghien_cuu",
+      "skill": "02_deep_topic_research",
+      "command": "/research",
+      "output": "01_research_or_dna.md",
+      "note": "Chế độ B, dna_ref = dna_kechuyen_taisinh_tuoitho_long (vào templates_dna/ khi G1 tập thử được duyệt); ≥ 3 dữ kiện thật [F#] dùng ở đoạn cuối, chi tiết hoài niệm phải đúng năm"
+    },
+    {
+      "id": "kich_ban",
+      "title": "Kịch bản lời dẫn theo khung 10 nhịp",
+      "gate": null,
+      "role": "bien_kich",
+      "skill": "03_viral_scriptwriter",
+      "command": "/make-script",
+      "output": "02_script_voice.md",
+      "note": "Bảng khối có cột Nhịp — rules.md mục 2"
+    },
+    {
+      "id": "soat_kich_ban",
+      "title": "AI soát kịch bản (trước G2)",
+      "gate": "G2",
+      "role": "soat_kich_ban",
+      "skill": null,
+      "command": "/make-script",
+      "output": "02_script_review.md",
+      "note": "Thêm mục soát: gieo — gặt, cao trào khớp cảnh mở đầu, dữ kiện thật có [F#]; không thay chủ kênh duyệt G2"
+    },
+    {
+      "id": "giong",
+      "title": "Lời dẫn (TTS hoặc chủ kênh thu)",
+      "gate": null,
+      "role": "giong_doc",
+      "skill": null,
+      "command": null,
+      "output": "assets/voice/* + audio_timing.json",
+      "note": "Kiểm hạn mức ElevenLabs trước khi tạo cả tập (~12.500 ký tự cho 10 phút)"
+    },
+    {
+      "id": "storyboard",
+      "title": "Phân cảnh + prompt ảnh nền và nhân vật tách lớp",
+      "gate": "G3",
+      "role": "dung_storyboard",
+      "skill": "04_storyboard_architect",
+      "command": "/build-storyboard",
+      "output": "03_storyboard.json + 03_broll_prompts.md",
+      "note": "G3 trước khi tốn hạn mức vẽ ảnh; dùng lại nền tối đa, thẻ thông tin dựng bằng code"
+    },
+    {
+      "id": "tao_asset",
+      "title": "Vẽ nền + nhân vật tách lớp",
+      "gate": null,
+      "role": "tao_anh",
+      "skill": null,
+      "command": null,
+      "output": "assets/broll/* + assets/cast/*",
+      "note": "Nhân vật vẽ trên nền magenta, tách bằng pipelines/cutout.py; chia nhiều ngày nếu hạn mức ảnh không đủ"
+    },
+    {
+      "id": "dung",
+      "title": "Dựng phim",
+      "gate": "G4",
+      "role": "dung_video",
+      "skill": "05_remotion_director",
+      "command": "/render",
+      "output": "renders/",
+      "note": "Khuôn AnimScene, Timeline, StatCallout, BattleMap (bản đồ kế hoạch), ChapterCard; kiem_ban_dung xem/nghe kiểm trước khi báo chủ kênh"
+    },
+    {
+      "id": "seo",
+      "title": "Gói đăng YouTube (+ Short trích đoạn mở lạnh, tùy chọn)",
+      "gate": "G5",
+      "role": "seo",
+      "skill": "06_youtube_packaging_seo",
+      "command": "/pack-seo",
+      "output": "04_youtube_seo.md",
+      "note": "Ảnh bìa bố cục riêng của kênh — rules.md mục 5"
+    },
+    {
+      "id": "dang",
+      "title": "Upload, lên lịch",
+      "gate": null,
+      "role": "nguoi_san_xuat",
+      "skill": null,
+      "command": null,
+      "output": "—",
+      "note": "Tối đa 2 tập/tuần — rules.md mục 3"
+    }
+  ],
+  "rules_file": "rules.md"
+}

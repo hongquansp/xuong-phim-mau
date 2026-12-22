@@ -1,0 +1,51 @@
+{
+  "$id": "roles.schema.json",
+  "title": "Danh mục vai trò của xưởng",
+  "description": "_workflows/roles.json — vai trò AI và vai trò người, khả năng bắt buộc của từng vai trò (lõi). Kết nối + cách gán: studio.config.json (schema studio_config.schema.json).",
+  "type": "object",
+  "required": ["$schema", "schema_version", "principles", "capabilities", "roles"],
+  "additionalProperties": false,
+  "properties": {
+    "$schema": { "type": "string" },
+    "schema_version": { "const": "1.0" },
+    "_doc": { "type": "string" },
+    "principles": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+    "capabilities": {
+      "type": "object",
+      "description": "Từ vựng khả năng — mã → tên hiển thị.",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name"],
+        "additionalProperties": false,
+        "properties": { "name": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "roles": {
+      "type": "object",
+      "propertyNames": { "pattern": "^[a-z][a-z0-9_]+$" },
+      "additionalProperties": {
+        "type": "object",
+        "required": ["name", "kind", "requires"],
+        "additionalProperties": false,
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "kind": { "enum": ["ai", "human"], "description": "ai = gán cho một kết nối AI/công cụ · human = gán cho người." },
+          "skill": { "type": ["string", "null"], "description": "Skill trong _workflows/skills/ (không đuôi .md)." },
+          "command": { "type": ["string", "null"], "description": "Lệnh điều phối dùng vai trò này." },
+          "requires": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" }, "description": "Mã khả năng bắt buộc (trong capabilities)." },
+          "requires_by_language": {
+            "type": "object",
+            "description": "Khả năng bắt buộc thay cho requires khi ngôn ngữ của dự án (project.json → channel.language) khớp mã này — vd kênh tiếng Anh cần viết tiếng Anh thay vì tiếng Việt.",
+            "propertyNames": { "pattern": "^[a-z]{2}$" },
+            "additionalProperties": { "type": "array", "items": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$" } }
+          },
+          "review_of": { "type": "string", "pattern": "^[a-z][a-z0-9_]+$", "description": "Vai trò được soát — nên gán kết nối khác vai trò này." },
+          "output": { "type": "string" },
+          "does": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    }
+  }
+}

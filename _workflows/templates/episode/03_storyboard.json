@@ -1,0 +1,108 @@
+{
+  "$schema": "../../schemas/storyboard.schema.json",
+  "schema_version": "1.0",
+  "episode_id": "ep00_template",
+  "mode": "B_original",
+  "dna_ref": null,
+  "format": "long",
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "theme": "default",
+  "timing_source": "estimated",
+  "audio": {
+    "voice_file": null,
+    "voice_frames": 300,
+    "total_frames": 330,
+    "total_duration_sec": 11,
+    "music_file": null,
+    "lufs_target": -14
+  },
+  "gate": {
+    "gate": "G3",
+    "status": "draft",
+    "approved_by": null,
+    "approved_at": null,
+    "notes": "File mẫu — /build-storyboard sẽ ghi đè toàn bộ."
+  },
+  "scenes": [
+    {
+      "scene_id": "S001",
+      "chapter": "Mở đầu",
+      "script_ref": "B01",
+      "start_frame": 0,
+      "duration_frames": 75,
+      "start_sec": 0,
+      "duration_sec": 2.5,
+      "template_type": "hook_title",
+      "template_props": { "headline": "[VÍ DỤ] TỪ KHÓA", "highlight_words": ["TỪ KHÓA"] },
+      "voice_text": "[VÍ DỤ] Câu mở đầu gây tò mò, ngắn, vào thẳng vấn đề.",
+      "on_screen_text": "[VÍ DỤ] TỪ KHÓA",
+      "visual_asset_prompt": "[VÍ DỤ] Extreme close-up of a mysterious glowing object on a dark desk, hard rim light, shallow depth of field, cinematic, 35mm, no text, no watermark, no logo",
+      "asset": {
+        "kind": "ai_image",
+        "generator": "nano_banana_2",
+        "file": "assets/broll/S001.png",
+        "status": "todo",
+        "negative_prompt": "text, watermark, logo, extra fingers, distorted faces",
+        "aspect_ratio": "16:9",
+        "source_license": null
+      },
+      "camera_motion": "punch_in",
+      "sfx_cue": { "name": "impact_low", "offset_frames": 0, "gain_db": -8 },
+      "transition_in": "fade_from_black"
+    },
+    {
+      "scene_id": "S002",
+      "chapter": "Mở đầu",
+      "script_ref": "B02",
+      "start_frame": 75,
+      "duration_frames": 105,
+      "start_sec": 2.5,
+      "duration_sec": 3.5,
+      "template_type": "broll_fullscreen",
+      "template_props": { "caption": null },
+      "voice_text": "[VÍ DỤ] Lời hứa của video trong một câu.",
+      "on_screen_text": null,
+      "visual_asset_prompt": "[VÍ DỤ] Slow dolly-in wide shot of a quiet city street at dawn, soft natural light, muted teal and amber palette, cinematic, no text, no watermark",
+      "asset": {
+        "kind": "ai_video",
+        "generator": "veo",
+        "file": "assets/broll/S002.mp4",
+        "status": "todo",
+        "negative_prompt": "text, watermark, logo, people looking at camera",
+        "aspect_ratio": "16:9",
+        "source_license": null
+      },
+      "camera_motion": "static",
+      "sfx_cue": null,
+      "transition_in": "cut"
+    },
+    {
+      "scene_id": "S003",
+      "chapter": "Kết",
+      "script_ref": "B03",
+      "start_frame": 180,
+      "duration_frames": 150,
+      "start_sec": 6,
+      "duration_sec": 5,
+      "template_type": "outro_cta",
+      "template_props": { "cta_text": "[VÍ DỤ] Xem tiếp video này", "next_video_hint": null, "end_screen_layout": "video_left_subscribe_right" },
+      "voice_text": "[VÍ DỤ] Câu kêu gọi cuối video.",
+      "on_screen_text": null,
+      "visual_asset_prompt": null,
+      "asset": {
+        "kind": "text_only",
+        "generator": "none",
+        "file": null,
+        "status": "todo",
+        "negative_prompt": null,
+        "aspect_ratio": "16:9",
+        "source_license": null
+      },
+      "camera_motion": "static",
+      "sfx_cue": null,
+      "transition_in": "crossfade"
+    }
+  ]
+}

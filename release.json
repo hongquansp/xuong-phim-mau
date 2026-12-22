@@ -1,0 +1,9 @@
+{
+  "name": "Xưởng Phim",
+  "version": "0.2.0",
+  "channel": "dùng thử",
+  "built_at": "2026-12-22T12:57:05.625Z",
+  "protect": false,
+  "files": 140,
+  "node": ">=20"
+}

@@ -1,0 +1,121 @@
+{
+  "$schema": "../../_workflows/schemas/format.schema.json",
+  "schema_version": "1.0",
+  "format_id": "phim_hoat_hinh",
+  "name": "Phim hoạt hình",
+  "status": "active",
+  "description": "Phim hoạt hình ngang 16:9, 3–5 phút: kể trọn một câu chuyện bằng người dẫn + nhân vật nói thoại (mỗi vai một giọng), nhân vật tách lớp cử động trên nền, thêm vài clip chuyển động thật (Veo/Flow) cho cảnh then chốt.",
+  "x-suits": "Truyện dân gian, truyền thuyết, truyện ngụ ngôn, truyện tự viết có nhân vật rõ ràng; xem được cho cả gia đình.",
+  "x-effort": "Khoảng 15–25 ảnh nền + 25–40 ảnh nhân vật tách lớp + 6–10 clip Veo do chủ kênh tạo; giọng nhiều vai; 6 chốt G0–G5. Giai đoạn 4 của kế hoạch xưởng đa dự án (phong cách mặc định: truyện tranh động + clip Veo).",
+  "storyboard_format": "long",
+  "aspect_ratio": "16:9",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "duration_sec": {
+    "min": 120,
+    "max": 420,
+    "default": 270
+  },
+  "loudness_lufs": -14,
+  "steps": [
+    {
+      "id": "brief",
+      "title": "Brief (cốt truyện, danh sách vai, giọng từng vai)",
+      "gate": "G0",
+      "role": "nguoi_san_xuat",
+      "skill": null,
+      "command": "/new-ep",
+      "output": "00_input_brief.md"
+    },
+    {
+      "id": "nghien_cuu",
+      "title": "Nghiên cứu bản kể (truyện dân gian) hoặc kinh thánh câu chuyện (truyện tự viết)",
+      "gate": "G1",
+      "role": "nghien_cuu",
+      "skill": "02_deep_topic_research",
+      "command": "/research",
+      "output": "01_research_or_dna.md",
+      "note": "Truyện đã có hồ sơ G1 ở tập khác: dẫn lại hồ sơ đó, chỉ bổ sung phần còn thiếu"
+    },
+    {
+      "id": "kich_ban",
+      "title": "Kịch bản thoại (người dẫn + nhân vật)",
+      "gate": null,
+      "role": "bien_kich",
+      "skill": "03_viral_scriptwriter",
+      "command": "/make-script",
+      "output": "02_script_voice.md",
+      "note": "Bảng khối có cột Vai — xem rules.md mục 2"
+    },
+    {
+      "id": "soat_kich_ban",
+      "title": "AI soát kịch bản (trước G2)",
+      "gate": "G2",
+      "role": "soat_kich_ban",
+      "skill": null,
+      "command": "/make-script",
+      "output": "02_script_review.md",
+      "note": "Chỉ ghi nhận xét; không thay chủ kênh duyệt G2"
+    },
+    {
+      "id": "giong",
+      "title": "Lồng tiếng nhiều vai (TTS)",
+      "gate": null,
+      "role": "giong_doc",
+      "skill": null,
+      "command": null,
+      "output": "assets/voice/* + audio_timing.json",
+      "note": "elevenlabs_tts.py synth chọn giọng theo cột Vai và tts_voices trong brief"
+    },
+    {
+      "id": "storyboard",
+      "title": "Phân cảnh + prompt ảnh nền, nhân vật tách lớp, clip Veo",
+      "gate": "G3",
+      "role": "dung_storyboard",
+      "skill": "04_storyboard_architect",
+      "command": "/build-storyboard",
+      "output": "03_storyboard.json + 03_broll_prompts.md",
+      "note": "G3 trước khi tốn hạn mức tạo ảnh / clip"
+    },
+    {
+      "id": "tao_asset",
+      "title": "Vẽ nền + nhân vật tách lớp; chủ kênh tạo clip Veo",
+      "gate": null,
+      "role": "tao_anh",
+      "skill": null,
+      "command": null,
+      "output": "assets/broll/* + assets/cast/*",
+      "note": "Clip chuyển động thật: vai trò tao_video (chủ kênh dán prompt + khung đầu vào Veo/Flow)"
+    },
+    {
+      "id": "dung",
+      "title": "Dựng phim",
+      "gate": "G4",
+      "role": "dung_video",
+      "skill": "05_remotion_director",
+      "command": "/render",
+      "output": "renders/",
+      "note": "kiem_ban_dung xem/nghe kiểm trước khi báo chủ kênh"
+    },
+    {
+      "id": "seo",
+      "title": "Gói đăng YouTube",
+      "gate": "G5",
+      "role": "seo",
+      "skill": "06_youtube_packaging_seo",
+      "command": "/pack-seo",
+      "output": "04_youtube_seo.md"
+    },
+    {
+      "id": "dang",
+      "title": "Upload, lên lịch",
+      "gate": null,
+      "role": "nguoi_san_xuat",
+      "skill": null,
+      "command": null,
+      "output": "—"
+    }
+  ],
+  "rules_file": "rules.md"
+}

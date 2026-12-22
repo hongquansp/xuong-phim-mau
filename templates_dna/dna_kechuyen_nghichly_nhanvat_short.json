@@ -1,0 +1,303 @@
+{
+  "$schema": "../_workflows/schemas/dna.schema.json",
+  "schema_version": "1.0",
+  "dna_id": "dna_kechuyen_nghichly_nhanvat_short",
+  "source": {
+    "url": "https://www.youtube.com/shorts/7xS87iActkU",
+    "title": "Why Perfect Railroads Don't Work",
+    "channel": "Ricks Clips",
+    "duration_sec": 65.17,
+    "views": 33058253,
+    "published_at": "2026-11-01",
+    "language": "en-US"
+  },
+  "analyzed_at": "2026-12-06",
+  "analysis_inputs": {
+    "mechanical_summary": null,
+    "watched_video_directly": true,
+    "keyframes_used": true,
+    "transcript_used": true,
+    "model": "Gemini 4 Hydrogen (High)"
+  },
+  "format": "short",
+  "niche": "Kể chuyện giải thích cơ chế qua nhân vật (Lịch sử / Khoa học / Phát minh)",
+  "hook": {
+    "window_sec": 15.0,
+    "hook_type": "contrarian",
+    "promise_abstract": "Xem hết sẽ biết vì sao một chi tiết trông như lỗi hỏng bị chế giễu lại chính là thứ cứu cả hệ thống khi gặp quy luật tự nhiên khắc nghiệt, còn phiên bản hoàn hảo lại sụp đổ.",
+    "first_frame": "Góc máy thấp đặt sát công trình tạo đường dẫn phối cảnh sâu về phía mối nguy (đoàn tàu bật đèn pha, nhả khói đen) đang lao thẳng tới ở hậu cảnh; tiền cảnh trái là nhân vật đội mũ nghề nghiệp cúi người tự cưa ngang công trình với nét mặt bình thản, khóa mắt ngay giây 0.0 nhờ xung đột nguy hiểm và hành động tự phá hoại ngược đời.",
+    "beats": [
+      {
+        "t_start": 0.0,
+        "t_end": 1.0,
+        "visual": "Góc thấp đường dẫn sâu hướng về mối nguy đang lao thẳng tới từ hậu cảnh; tiền cảnh trái là nhân vật chính cúi người dùng dụng cụ tự cắt vào công trình.",
+        "verbal_function": "Mở thẳng vào hành động tự phá hoại khó hiểu ngay âm tiết đầu tiên, tuyệt đối không chào hỏi hay giới thiệu.",
+        "on_screen_text_style": "Phụ đề 1–2 từ/nhịp màu trắng đậm viền đen dày đặt giữa ngang tại ~70% chiều cao khung, không hộp nền.",
+        "device": "pattern interrupt + contrarian cold open"
+      },
+      {
+        "t_start": 1.0,
+        "t_end": 1.8,
+        "visual": "Giữ góc máy hơi đẩy tới khi lưỡi cưa chạm vào vật liệu và mối nguy tiến gần hơn ở hậu cảnh.",
+        "verbal_function": "Hoàn tất mệnh đề hành động nghịch lý trước khi chuyển sang con số lặp lại.",
+        "on_screen_text_style": "Phụ đề 1–2 từ/nhịp trắng đậm viền đen tại ~70% chiều cao khung.",
+        "device": "escalating tension"
+      },
+      {
+        "t_start": 1.8,
+        "t_end": 2.6,
+        "visual": "Whip-pan cực nhanh kèm nhòe chuyển động sang trung cảnh nhân vật chính đứng thẳng chống nạnh trước vách đá cam đỏ, nét mặt điềm nhiên.",
+        "verbal_function": "Chốt thông số khoảng cách cụ thể lặp đi lặp lại của hành động kỳ lạ để khắc sâu sự khác thường.",
+        "on_screen_text_style": "Phụ đề 1–2 từ/nhịp trắng đậm viền đen tại ~70% chiều cao khung.",
+        "device": "deadpan contrast + kinetic whip-pan"
+      },
+      {
+        "t_start": 2.6,
+        "t_end": 3.6,
+        "visual": "Góc rộng dọc tuyến công trình bên vách núi đỏ cao vút; nhân vật đứng sát mép công trình nhắm mắt nhe răng chịu lực khi phương tiện lướt sát ngang tiền cảnh trái.",
+        "verbal_function": "Khép câu mở đầu bằng đơn vị đo và bắc cầu bằng cụm chuyển ngắn sang bối cảnh cạnh tranh.",
+        "on_screen_text_style": "Phụ đề 1–2 từ/nhịp trắng đậm viền đen tại ~70% chiều cao khung.",
+        "device": "curiosity gap + verbal bridge"
+      },
+      {
+        "t_start": 3.6,
+        "t_end": 9.9,
+        "visual": "Cú máy 3D bay lượn liên tục trên hẻm vực xanh tím sâu không thấy đáy với hai nhịp cầu thi công dang dở từ hai bờ, lướt qua nhóm thợ trên thanh gỗ chênh vênh rồi lia ngang vách núi.",
+        "verbal_function": "Giới thiệu cuộc đua song song giữa hai phe qua địa hình hiểm trở để nâng cao mức độ rủi ro.",
+        "on_screen_text_style": "Phụ đề 1–2 từ/nhịp trắng đậm viền đen tại ~70% chiều cao khung.",
+        "device": "stakes + extreme scale contrast"
+      },
+      {
+        "t_start": 9.9,
+        "t_end": 11.0,
+        "visual": "Góc nhìn thứ nhất lao tốc độ cao kèm nhòe chuyển động xuyên qua đường đua hướng thẳng tới băng-rôn điều kiện thắng cuộc.",
+        "verbal_function": "Nêu phần thưởng thắng-lấy-tất-cả nhằm giải thích động cơ phải chạy đua từng giây.",
+        "on_screen_text_style": "Phụ đề 1 từ/nhịp trắng đậm viền đen tại ~70% chiều cao khung.",
+        "device": "winner-takes-all stakes"
+      },
+      {
+        "t_start": 11.0,
+        "t_end": 12.0,
+        "visual": "Đẩy máy tới nhân vật tài phiệt đội mũ chóp cao nháy mắt tự mãn bên bàn đặt các bao tiền dưới băng-rôn đích (ước lượng trong đoạn liền mạch 11.0–17.2s).",
+        "verbal_function": "Cụ thể hóa phần thưởng tài chính khổng lồ bằng hình ảnh trực diện.",
+        "on_screen_text_style": "Phụ đề 1–2 từ/nhịp trắng đậm viền đen tại ~70% chiều cao khung + chữ nội tại trên băng-rôn.",
+        "device": "visualized reward"
+      },
+      {
+        "t_start": 12.0,
+        "t_end": 13.5,
+        "visual": "Bốn công nhân ngồi vắt vẻo trên xà ngang treo lơ lửng giữa hẻm vực; nhân vật chính trẻ tuổi nhất ở rìa phải giơ tay chào tự tin (ước lượng trong đoạn 11.0–17.2s).",
+        "verbal_function": "Xác lập vị thế yếu thế (người trẻ tuổi nhất đội) trước khi va chạm quyền lực.",
+        "on_screen_text_style": "Phụ đề 1–2 từ/nhịp trắng đậm viền đen tại ~70% chiều cao khung.",
+        "device": "underdog positioning"
+      },
+      {
+        "t_start": 13.5,
+        "t_end": 15.0,
+        "visual": "Cấp trên (mũ quả dưa, gile vàng, gậy chống) bước tới nhìn xuống điểm hở trên công trình với đôi mắt trợn tròn kinh ngạc; nhân vật chính đứng phía sau giữ mặt bình tĩnh (ước lượng trong đoạn 11.0–17.2s).",
+        "verbal_function": "Kích hoạt xung đột trực diện khi cấp trên phát hiện dấu hiệu trông như lỗi phá hoại.",
+        "on_screen_text_style": "Phụ đề 1 từ/nhịp trắng đậm viền đen tại ~70% chiều cao khung.",
+        "device": "underdog vs authority + open conflict"
+      }
+    ]
+  },
+  "pacing": {
+    "measured": true,
+    "avg_shot_sec": 2.41,
+    "median_shot_sec": 1.57,
+    "cuts_per_min": 23.9,
+    "hook_cuts_per_min": 20.0,
+    "by_segment": [
+      {
+        "from_pct": 0,
+        "to_pct": 5,
+        "cuts_per_min": 36.8,
+        "note": "Mở hook siêu nhanh qua 3 lần cắt cứng trong 3.57s đầu (độ dài cảnh 0.80–1.83s) để chặn thao tác lướt qua (đo)."
+      },
+      {
+        "from_pct": 5,
+        "to_pct": 25,
+        "cuts_per_min": 13.8,
+        "note": "Số đo cắt cứng giảm do hai cú máy dài (6.33s bay qua hẻm vực và 6.23s nối từ cảnh thưởng tiền sang sếp phát hiện lỗi); bên trong vẫn có chuyển cảnh mượt và máy bay liên tục (đo)."
+      },
+      {
+        "from_pct": 25,
+        "to_pct": 50,
+        "cuts_per_min": 36.8,
+        "note": "Đỉnh tăng tốc cắt thứ hai toàn bài (nhiều cảnh ngắn 0.77–1.56s) để cắt chéo dồn dập giữa phe hoàn hảo về đích êm ru và phe nhân vật chính xóc nảy bị truyền thông chế giễu (đo)."
+      },
+      {
+        "from_pct": 50,
+        "to_pct": 75,
+        "cuts_per_min": 22.1,
+        "note": "Nhịp vừa phải cho chuỗi bằng chứng theo mốc thời gian: tách nhân vật khỏi khung hình để thước đo và màu nhiệt hiển thị rõ cơ chế rồi cắt sang sếp hả hê (đo)."
+      },
+      {
+        "from_pct": 75,
+        "to_pct": 95,
+        "cuts_per_min": 18.4,
+        "note": "Chậm lại có chủ đích để giữ nhịp căng thẳng song song giữa phe hoàn hảo đang quá tải và phe chừa khe hở khớp khít vừa vặn (đo)."
+      },
+      {
+        "from_pct": 95,
+        "to_pct": 100,
+        "cuts_per_min": 18.4,
+        "note": "Hai cảnh cao trào cuối (biến dạng/vụ nổ lớn ~6.23s rồi cắt sang 0.94s cận mặt sững sờ) và kết thúc đột ngột không có outro/CTA (đo)."
+      }
+    ],
+    "speech_rate_sps": 4.7
+  },
+  "structure": [
+    {
+      "section": "Hành động kỳ quặc & Đặt cược quy mô",
+      "from_pct": 0,
+      "to_pct": 17,
+      "purpose": "Khóa mắt ngay giây 0.0 bằng hành động tự tạo lỗi kèm con số cụ thể, sau đó giải thích cuộc đua sinh tử thắng-lấy-tất-cả và vị thế yếu của nhân vật chính.",
+      "retention_device": "Pattern interrupt + Con số cụ thể + Cược thắng-lấy-tất-cả"
+    },
+    {
+      "section": "Kẻ chế giễu & Xung đột lập trường",
+      "from_pct": 17,
+      "to_pct": 34,
+      "purpose": "Cấp trên nổi giận tím mặt và buông câu quát mắng ngắn gọn, nhưng nhân vật chính vẫn lạnh lùng giữ nguyên quyết định trông như sai lầm.",
+      "retention_device": "Biểu cảm phóng đại kiểu meme + Lời thoại mỉa/quát ≤ 10 từ + Sự bình thản ngược số đông"
+    },
+    {
+      "section": "Bẫy nhận thức — Phe hoàn hảo thắng áp đảo",
+      "from_pct": 34,
+      "to_pct": 54,
+      "purpose": "Đối thủ làm trơn tru về đích trước, vận hành êm ái, báo chí và đám đông quay lưng chê cười phe nhân vật chính.",
+      "retention_device": "Xác nhận định kiến khán giả (để chuẩn bị lật) + Đối lập êm ái vs xóc nảy + Chữ trên báo/biển hiệu"
+    },
+    {
+      "section": "Leo thang nhịp ba & Hiểu lầm kép",
+      "from_pct": 54,
+      "to_pct": 74,
+      "purpose": "Biến số tự nhiên xuất hiện; kích thước lỗi thu hẹp dần qua 3 mức theo mốc thời gian trên thước đo cơ học; kẻ chế giễu càng hả hê tưởng mình thắng.",
+      "retention_device": "Chuỗi mốc thời gian kèm thước đo trực quan + Trớ trêu kịch tính (dramatic irony)"
+    },
+    {
+      "section": "Đối chiếu song song, Cú lật & Kết trả giá không CTA",
+      "from_pct": 74,
+      "to_pct": 100,
+      "purpose": "Cắt chéo hai phe tại điểm tới hạn: chỗ tưởng lỗi khớp vừa khít, còn hệ thống hoàn hảo gãy đổ đúng lúc chịu tải; kết bằng 1 nhịp phản ứng sững sờ rồi cắt ngay.",
+      "retention_device": "Cắt song song trước va chạm + Thảm họa đúng đỉnh điểm + Reaction shot 0.9s không CTA"
+    }
+  ],
+  "transitions": [
+    {
+      "type": "hard_cut",
+      "share_pct": 65,
+      "use_when": "Đổi tuyến giữa hai phe đối lập, cắt nhanh vào cận cảnh phản ứng phóng đại, cắt vào cảnh cơ chế không có nhân vật, hoặc cắt chốt sang khung hình phản ứng cuối cùng."
+    },
+    {
+      "type": "whip_pan_and_continuous_camera",
+      "share_pct": 35,
+      "use_when": "Lia ngang tốc độ cao có nhòe chuyển động, lao góc nhìn thứ nhất, hoặc bay máy quay mượt qua không gian rộng để nối hai ý mà không làm hụt nhịp."
+    }
+  ],
+  "verbal_bridges": [
+    "Hành động kỳ quặc -> Cụm giải thích ngắn ('Thì ra là…'): Nêu xong việc làm vô lý kèm con số ở câu 1, lập tức dùng một cụm nối 2 từ để dẫn sang bối cảnh cuộc đua và cái giá phải trả.",
+    "Kiên định trước chỉ trích -> Cắt thẳng sang đối thủ: Đặt câu khẳng định nhân vật không chịu sửa ngay trước câu mô tả đối thủ làm mọi thứ trơn tru hoàn hảo để tạo tương phản tức thì.",
+    "Chuyển mùa/thời gian -> Chuỗi bằng chứng thu hẹp theo mốc: Dùng một biến đổi môi trường mới mở ra sự kiện kỳ lạ, rồi liệt kê các mốc thời gian đi kèm vật đo cụ thể nhỏ dần.",
+    "Cặp đối chiếu song song ('Trong khi đó…'): Dẫn trực tiếp từ sự tự mãn sai lầm của phe chế giễu sang dấu hiệu rạn nứt bên trong hệ thống hoàn hảo trước khoảnh khắc sụp đổ."
+  ],
+  "text_layout": {
+    "density": "medium",
+    "max_words_per_card": 2,
+    "positions": [
+      "lower_third_center",
+      "diegetic_on_props"
+    ],
+    "style": "Phụ đề hiện từng 1–2 từ/nhịp, font không chân siêu đậm màu trắng tinh, viền đen dày và bóng đổ nhẹ, căn giữa ngang ở ~70–75% chiều cao khung (ngay trên dải giao diện Shorts), không hộp nền, không tô màu từ khóa.",
+    "emphasis_logic": "Nhấn mạnh bằng tốc độ bật nhảy từng 1–2 từ đồng bộ sát âm tiết thay vì đổi màu; kết hợp chữ ngắn tích hợp trực tiếp trên đạo cụ (băng-rôn cuộc đua, tiêu đề báo, bảng hiệu, tờ lịch tháng, nhiệt kế) để truyền dữ kiện bối cảnh mà không tốn lời thoại."
+  },
+  "visual_psychology": [
+    "Khóa mắt khung 0 bằng xung đột sinh tử + hành động ngược đời: Đặt hành động tự phá hoại ở tiền cảnh và mối nguy đang lao tới ở hậu cảnh trên cùng một trục phối cảnh sâu để người xem không thể không dừng lại.",
+    "Tách nhân vật khỏi 25–30% khung hình khi giải thích cơ chế vật lý: Khi mô tả quy luật tự nhiên (nhiệt độ, giãn nở, thước đo), xóa nhân vật khỏi khung để khán giả tập trung 100% vào vật thể biến đổi màu và dụng cụ đo.",
+    "Mã hóa đại lượng vô hình bằng dải màu trực quan: Tô trực tiếp dải màu lạnh sang nóng rực (tím → hồng → cam → vàng trắng) lên vật thể để người xem nhìn thấy nhiệt lượng và áp lực tích tụ mà không cần chữ chú thích dài.",
+    "Phóng đại biểu cảm kiểu meme trên khuôn mặt tối giản: Đổi toàn bộ màu mặt sang tím kèm 2 cụm khói bắn khỏi tai khi tức giận, đổ giọt mồ hôi to khi lo lắng, trợn mắt há hốc mồm ở kết bài để truyền cảm xúc tức thì trên màn hình điện thoại nhỏ.",
+    "Phân biệt mọi vai hoàn toàn bằng tổ hợp trang phục và đạo cụ (không cần giới thiệu tên): Mỗi vai chỉ cần 1 kiểu mũ + 1 màu áo + 1 phụ kiện cố định (mũ thợ sọc, mũ quả dưa + gậy, mũ chóp cao) để khán giả nhận ra trong 0,5 giây.",
+    "Chuyển động đa lớp không bao giờ đứng yên: Ngay cả các cú máy dài 5–6 giây luôn kết hợp chuyển động máy quay với vật thể chuyển động (khói tàu, chim bay, lịch lật, bóng đổ nắng gắt) và thay đổi nhiệt độ màu theo cao trào từ sáng thường sang hoàng hôn rực cháy."
+  ],
+  "audio": {
+    "music_style": "Nhạc nền không lời nhịp phiêu lưu/hồi hộp nhẹ chạy liên tục dưới giọng đọc ở mức âm lượng cân bằng, không bao giờ át lời thoại; tổng độ to chuẩn -14.0 LUFS (đo).",
+    "music_changes": "Đổi sắc thái mượt theo mạch truyện: từ nhịp khẩn trương thiết lập cuộc đua ở đầu bài sang nhịp căng thẳng tăng dần ở đoạn biến đổi mùa hè và dồn dập khi vào cao trào sụp đổ.",
+    "sfx_density": "high",
+    "sfx_types": [
+      "tiếng cưa kim loại ở khung 0",
+      "whip-pan whoosh khi lia/chuyển cảnh nhanh",
+      "tiếng còi tàu và tiếng bánh sắt lạch cạch theo nhịp",
+      "tiếng xì hơi/bốc khói hài hước khi nhân vật tức giận",
+      "tiếng đám đông xôn xao và sột soạt trang báo",
+      "tiếng lách cách dụng cụ đo, tiếng xu kim loại và giấy",
+      "tiếng kim loại rên rỉ căng tức và tiếng nổ lớn cuối bài"
+    ],
+    "silence_use": "Không có khoảng lặng (silence_ratio đo = 0.0); lời kể nối liền mạch liên tục, chỉ chừa khe cực ngắn (< 0.15s) làm điểm tựa cho SFX hoặc câu thoại gắt của nhân vật.",
+    "voice_profile": "Một giọng nam người thật bản ngữ tiếng Anh Mỹ (en-US), ước lượng 25–35 tuổi, âm vực trung–ấm, phát âm sắc gọn, tốc độ nhanh đều (~3.35 từ/giây ≈ 4.7 âm tiết/giây), năng lượng cao và giàu kịch tính kể chuyện; tự biến tấu nhẹ giọng điệu khi đọc câu thoại ngắn của nhân vật phụ (giận dữ hoặc tự mãn) nhưng không cần diễn viên riêng."
+  },
+  "retention_devices": [
+    {
+      "name": "Contrarian Cold Open",
+      "at_pct": 0,
+      "how": "Mở giây 0.0 bằng hành động tự phá hoại công trình ngay trước mối nguy đang lao tới kèm một con số đo lặp lại, tạo câu hỏi tức thì."
+    },
+    {
+      "name": "Short Mockery Dialogue",
+      "at_pct": 27,
+      "how": "Chèn một câu quát/mỉa mai cực ngắn (≤ 10 từ) của nhân vật quyền lực đối lập với thái độ điềm tĩnh của người làm, tạo mâu thuẫn rõ và tiếng cười."
+    },
+    {
+      "name": "False Victory & Social Proof Trap",
+      "at_pct": 40,
+      "how": "Cho phe làm theo lối hoàn hảo về đích trước, vận hành êm ái và được truyền thông lẫn đám đông tung hô để đẩy phe nhân vật chính xuống đáy kỳ vọng."
+    },
+    {
+      "name": "Timed 3-Step Visual Countdown",
+      "at_pct": 58,
+      "how": "Dùng biến số tự nhiên kèm mốc thời gian nối tiếp (lịch lật, nhiệt kế) và thước đo cơ học thu hẹp dần để đếm ngược tới thời điểm bùng nổ."
+    },
+    {
+      "name": "Parallel Climax & Reaction Cut",
+      "at_pct": 80,
+      "how": "Cắt chéo song song giữa hệ thống hoàn hảo đang quá tải và chỗ khiếm khuyết vừa khớp khít; kích hoạt hậu quả đúng lúc chịu tải rồi cắt ở 1 khung phản ứng ~0.9s không CTA."
+    }
+  ],
+  "template_type_mix": {
+    "hook_title": 0,
+    "broll_fullscreen": 70,
+    "talking_point": 10,
+    "stat_callout": 5,
+    "quote_card": 0,
+    "split_compare": 15,
+    "list_reveal": 0,
+    "timeline": 0,
+    "screen_demo": 0,
+    "chapter_card": 0,
+    "outro_cta": 0
+  },
+  "reusable_rules": [
+    "Trong 3.0 giây đầu (2–3 beat hình, mỗi beat 0.8–1.8s), vào thẳng một hành động trông như sai lầm/tự phá hoại kèm 1 con số cụ thể; tuyệt đối không chèn thẻ tiêu đề che khung 0, không chào hỏi.",
+    "Giữ trọn ý gây tò mò của câu mở đầu trong <= 2.5–3.0 giây đầu tiên (đo được trên audio_timing) bằng động từ mạnh và thì hiện tại để kéo người xem vào ngay hiện trường.",
+    "Chèn ít nhất 1 câu thoại phản biện/mỉa mai cực ngắn (<= 10 từ) của phe hoài nghi ở đoạn 17–34% thời lượng trong khi nhân vật chính giữ thái độ bình tĩnh hoặc tiếp tục hành động.",
+    "Duy trì mật độ chuyển hình trung bình ~20–25 lần/phút (trung vị cảnh ~1.5s), đẩy đỉnh cắt lên >= 35 lần/phút ở đoạn mở 0–5% và đoạn đối lập thắng-thua 25–50%; không để cảnh tĩnh đứng yên quá 2.5 giây.",
+    "Ở 30–55% thời lượng, cho giải pháp 'hoàn hảo/chuẩn mực' thắng thế áp đảo trước mắt đám đông để tạo bẫy kỳ vọng, rồi dùng chuỗi 2–3 mốc thời gian tăng dần ở 55–75% để báo hiệu biến số tự nhiên sắp lật ngược thế cờ.",
+    "Loại bỏ nhân vật khỏi 20–30% khung hình ở đoạn giải thích cơ chế vật lý/khoa học; dùng màu sắc trực quan trên vật thể (dải màu nhiệt/lực) và thước đo/cắt lớp thay cho nhân vật đứng giảng suông.",
+    "Hiển thị phụ đề 1–3 từ/nhịp ở giữa ngang vùng 1/3 dưới (tránh 20% đáy Shorts), kết hợp chữ nội tại <= 4 từ trên đạo cụ (lịch, báo, biển hiệu) và giọng đọc liên tục silence_ratio ~0 với SFX gắn sát từng cú cắt/biểu cảm.",
+    "Ở 20% cuối, cắt chéo song song hai trạng thái tới hạn rồi chốt bằng cảnh trả giá của phe sai lầm hoặc một khung phản ứng hài <= 1.5s; cắt hết ngay lập tức, không kéo dài outro hay CTA bằng lời."
+  ],
+  "do_not_copy": [
+    "Tạo hình nhân vật đặc trưng của kênh mẫu: đầu cầu tròn màu trắng trơn không mũi, thân viên nang và tay chân nét que đen mảnh — tập của mình phải giữ đúng kinh thánh nhân vật riêng của dự án.",
+    "Bối cảnh 3D dựng hoàn chỉnh theo câu chuyện đường ray hẻm núi, cầu vòm thép, phục trang công nhân/tài phiệt thế kỷ 19 và nguyên lý giãn nở nhiệt kim loại của video gốc.",
+    "Mô hình 1 giọng nam duy nhất tự đóng mọi vai và kiểu phụ đề một màu hoàn toàn giống hệt kênh mẫu — dự án của mình giữ dàn vai cố định và phân biệt người nói theo luật kênh.",
+    "Toàn bộ lời thoại tiếng Anh, câu nối mở đầu, biệt danh trên báo lá cải, chi tiết đồng xu/tờ giấy đo khe hở, tên kênh Ricks Clips và mọi asset hình/âm thanh gốc."
+  ],
+  "confidence": {
+    "level": "high",
+    "limitations": [
+      "Đã xem và nghe trực tiếp toàn bộ video source.mp4 (65.17s), kết hợp 27 keyframes, mechanical_summary.json và transcript.txt có mốc thời gian.",
+      "Bộ đếm cắt cảnh cơ học ContentDetector (27 cảnh, 23.9 cắt/phút, trung vị 1.57s) là giới hạn dưới vì video dùng nhiều cú máy 3D bay/whip-pan liền mạch (ví dụ đoạn 11.0–17.23s chứa 3 chuyển biến hình ảnh nhưng không tính là cắt cứng).",
+      "Trong mechanical_summary.json, trường speech.units_per_sec bị null do lỗi 429 lúc tải phụ đề; tốc độ nói được đo bổ sung từ transcript.txt (218 từ / 65.17s = 3.35 từ/giây) và đối chiếu phép đo âm tiết ở khảo sát kênh mẫu (4.7 âm tiết/giây)."
+    ]
+  }
+}

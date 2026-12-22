@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(**/*.mp4)",
+      "Read(**/*.mov)",
+      "Read(**/*.mkv)",
+      "Read(**/*.webm)",
+      "Read(**/*.avi)",
+      "Read(**/*.wav)",
+      "Read(**/*.mp3)",
+      "Read(**/*.aac)",
+      "Read(**/*.m4a)",
+      "Read(**/*.flac)",
+      "Read(**/*.ogg)",
+      "Read(**/node_modules/**)",
+      "Read(**/.venv/**)",
+      "Read(./.env)",
+      "Read(./.env.*)",
+      "Read(./.secrets/**)",
+      "Edit(./.secrets/**)"
+    ]
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "$schema": "../_workflows/schemas/dna.schema.json",
+  "schema_version": "1.0",
+  "dna_id": "dna_kechuyen_phanthuong_cuolat_nhanh_short",
+  "source": {
+    "url": "https://www.youtube.com/shorts/Fh61X4g-68A",
+    "title": "Thật Bất Ngờ",
+    "channel": "Thế Giới Có Gì Hay?",
+    "duration_sec": 20.6,
+    "views": 4666373,
+    "published_at": "2026-11-17",
+    "language": "vi"
+  },
+  "analyzed_at": "2026-12-17",
+  "analysis_inputs": {
+    "mechanical_summary": null,
+    "watched_video_directly": false,
+    "keyframes_used": true,
+    "transcript_used": true,
+    "model": "claude-opus-5-5 (Claude Code; không xem/nghe trực tiếp video — số đo cơ học + 11 khung hình + phụ đề tự động + đo cao độ giọng bằng librosa)"
+  },
+  "format": "short",
+  "niche": "Kể chuyện tình huống đời thường có phần thưởng và cú lật cuối, kể rất nhanh trên cận cảnh đồ vật (đồ chơi, mẹo, thử thách)",
+  "hook": {
+    "window_sec": 3.4,
+    "hook_type": "stakes",
+    "promise_abstract": "Xem hết sẽ biết một đứa trẻ có giành được phần thưởng lớn của bố không, khi chỉ còn đúng một chỗ hỏng và cách gỡ hiện ra bất ngờ ở cuối.",
+    "first_frame": "Cận cảnh cực gần (đồ vật kín khung): một mặt đồ chơi nhiều ô cùng màu, một bàn tay cầm bút đang tô lên đúng một ô — hành động gian lận đang diễn ra ngay khung 0 trong khi lời đọc mới nói về phần thưởng; mắt bị giữ vì câu hỏi 'sao lại tô?'. Chữ ký kênh nguồn nhỏ ở góc trên phải.",
+    "beats": [
+      {
+        "t_start": 0,
+        "t_end": 1.0,
+        "visual": "Cận cảnh cực gần mặt đồ vật nhiều ô, bàn tay cầm bút chạm vào đúng một ô; khung giữ yên, không cắt.",
+        "verbal_function": "Mở bằng điều kiện thưởng dạng 'nếu… thì…' — đặt cược ngay âm tiết đầu, không chào hỏi.",
+        "on_screen_text_style": "Phụ đề 1 từ/nhịp, chữ đậm bo tròn, màu tươi đổi theo từ (vàng, xanh ngọc, trắng, xanh lá), viền đen dày, căn giữa ở ~78% chiều cao khung.",
+        "device": "stakes + pattern interrupt (hình gian lận đi trước lời)"
+      },
+      {
+        "t_start": 1.0,
+        "t_end": 2.0,
+        "visual": "Cùng cảnh, bút tiếp tục tô; màu của ô bị tô khác hẳn các ô xung quanh.",
+        "verbal_function": "Gọi tên phần thưởng cụ thể, giá trị lớn với một đứa trẻ, và người hứa là bố.",
+        "on_screen_text_style": "Phụ đề 1 từ/nhịp như trên.",
+        "device": "concrete reward + family stakes"
+      },
+      {
+        "t_start": 2.0,
+        "t_end": 3.4,
+        "visual": "Cùng cảnh (cảnh đầu dài 3,4 s, đo); chưa cắt.",
+        "verbal_function": "Chốt phần thưởng rồi bắc ngay sang 'gần xong rồi' — gần như thắng, chỉ thiếu một chút.",
+        "on_screen_text_style": "Phụ đề 1 từ/nhịp như trên.",
+        "device": "near-win tension"
+      },
+      {
+        "t_start": 3.4,
+        "t_end": 8.8,
+        "visual": "Cảnh dài nhất (5,4 s, đo): hai tay xoay cả khối cho thấy các mặt đã đúng màu và đúng một ô sai màu nổi bật giữa mặt.",
+        "verbal_function": "Nêu đúng một lỗi duy nhất, rồi kế hoạch che lỗi và cái giá nếu bị phát hiện.",
+        "on_screen_text_style": "Phụ đề 1 từ/nhịp như trên.",
+        "device": "single-flaw focus + risk of being caught"
+      }
+    ]
+  },
+  "pacing": {
+    "measured": true,
+    "avg_shot_sec": 1.87,
+    "median_shot_sec": 1.47,
+    "cuts_per_min": 29.1,
+    "hook_cuts_per_min": 24,
+    "by_segment": [
+      {"from_pct": 0, "to_pct": 5, "cuts_per_min": 0, "note": "Cảnh mở giữ nguyên 3,4 s (đo) — hình gian lận tự giữ mắt, không cần cắt."},
+      {"from_pct": 5, "to_pct": 25, "cuts_per_min": 14.6, "note": "Một cảnh dài 5,4 s (đo) cho người xem nhìn rõ chỗ lỗi duy nhất."},
+      {"from_pct": 25, "to_pct": 50, "cuts_per_min": 23.3, "note": "Bắt đầu cắt nhanh hơn khi chuyển sang nỗi sợ bị phát hiện (đo)."},
+      {"from_pct": 50, "to_pct": 75, "cuts_per_min": 46.6, "note": "Nhanh nhất: hoảng hốt, thử lần cuối, xoay liên tục — mỗi cảnh ~1 s (đo: cắt ở 10,3 · 12,1 · 13,2 · 14,2 · 15,2 · 16,0 s)."},
+      {"from_pct": 75, "to_pct": 95, "cuts_per_min": 43.7, "note": "Giữ nhịp nhanh tới khoảnh khắc thành công (đo)."},
+      {"from_pct": 95, "to_pct": 100, "cuts_per_min": 0, "note": "Khung kết là hoạt ảnh kêu gọi bấm thích (ước lượng từ khung hình 19,9 s)."}
+    ],
+    "speech_rate_sps": 6.66
+  },
+  "structure": [
+    {"section": "Đặt cược", "from_pct": 0, "to_pct": 16, "purpose": "Phần thưởng cụ thể của bố nếu đứa trẻ làm được một thử thách khó.", "retention_device": "Stakes + hình gian lận ngay khung 0"},
+    {"section": "Một lỗi duy nhất", "from_pct": 16, "to_pct": 33, "purpose": "Gần xong rồi, chỉ hỏng đúng một chỗ — cho thấy rõ chỗ đó.", "retention_device": "Near-win: chỉ còn một chút"},
+    {"section": "Định gian lận và nỗi sợ bị lộ", "from_pct": 33, "to_pct": 58, "purpose": "Cách che lỗi tạm bợ và cái giá nếu bố phát hiện.", "retention_device": "Rủi ro + open loop 'có bị lộ không?'"},
+    {"section": "Thử lần cuối", "from_pct": 58, "to_pct": 75, "purpose": "Hoảng hốt, làm một việc liều — nhịp cắt nhanh nhất.", "retention_device": "Escalation bằng nhịp cắt"},
+    {"section": "Cú lật", "from_pct": 75, "to_pct": 90, "purpose": "Kết quả bất ngờ: thành công.", "retention_device": "Payoff / twist"},
+    {"section": "Kêu gọi", "from_pct": 90, "to_pct": 100, "purpose": "Một câu kêu gọi bấm thích gắn với chủ đề.", "retention_device": "CTA ngắn ngay sau payoff"}
+  ],
+  "transitions": [
+    {"type": "hard_cut", "share_pct": 95, "use_when": "Mọi lần đổi cảnh — cắt thẳng giữa các cận cảnh tay và đồ vật, nhịp cắt tăng dần theo độ hoảng."},
+    {"type": "graphic_overlay", "share_pct": 5, "use_when": "Khung cuối: hình đồ họa động chồng lên đồ vật để kêu gọi (ước lượng)."}
+  ],
+  "verbal_bridges": [
+    "Điều kiện → phần thưởng: mở bằng 'nếu làm được X thì được Y', Y là món người xem cũng thèm.",
+    "Gần thắng → một lỗi: 'hầu hết đã xong, chỉ còn đúng một chỗ…' — dồn sự chú ý vào một điểm.",
+    "Kế hoạch che lỗi → rủi ro: nói ngay cách che rồi cái giá nếu bị lộ, để người xem sợ thay nhân vật.",
+    "Hoảng → liều → 'không ngờ': cụm bất ngờ ngắn dẫn thẳng vào kết quả.",
+    "Payoff → kêu gọi: một câu kêu gọi gắn với hình cuối, không giải thích thêm."
+  ],
+  "text_layout": {
+    "density": "high",
+    "max_words_per_card": 1,
+    "positions": ["lower_third_center"],
+    "style": "Phụ đề hiện từng 1 từ, chữ không chân đậm bo tròn, mỗi từ một màu tươi (vàng, xanh ngọc, trắng, xanh lá), viền đen dày, căn giữa ở ~78% chiều cao khung, không hộp nền; không có tiêu đề hay thẻ chữ khác trên hình.",
+    "emphasis_logic": "Nhấn bằng đổi màu theo từng từ và nhịp bật cực nhanh khớp giọng đọc nhanh; không dùng thẻ số liệu."
+  },
+  "visual_psychology": [
+    "Cận cảnh cực gần đồ vật đầy khung + màu tươi tương phản trên nền tối → nổi bật trên trang Shorts ngay cả khi tắt tiếng.",
+    "Một điểm sai màu duy nhất giữa một mặt đúng màu → mắt tự đi tìm và khóa vào chỗ lỗi (hiệu ứng 'tìm điểm khác').",
+    "Tay luôn chuyển động (tô, xoay, vặn) trong mọi cảnh → không có khung hình chết.",
+    "Hình gian lận đi trước lời kể (khung 0 đã tô màu khi lời mới nói phần thưởng) → khoảng trống tò mò ngay giây đầu.",
+    "Không có mặt người — người xem tự đặt mình vào bàn tay, dễ nhập vai đứa trẻ."
+  ],
+  "audio": {
+    "music_style": "Không nghe được bằng tai (Claude không nghe được âm thanh); phụ đề tự động ghi '[âm nhạc]' quanh giây 18 — có nhạc ít nhất ở đoạn kết; im lặng 0% (đo) nên giọng hoặc nhạc chạy liên tục.",
+    "music_changes": "Không xác định (chưa nghe được).",
+    "sfx_density": "low",
+    "sfx_types": ["không xác định — chưa nghe được"],
+    "silence_use": "Không có khoảng lặng (đo: tỉ lệ im lặng 0) — kể liền một hơi; tổng độ to −8,5 LUFS (đo), to hơn nhiều so với mức YouTube chuẩn hóa −14.",
+    "voice_profile": "Giọng nam, độ cao giữa ~186 Hz (5%–95%: 137–268 Hz, lên xuống 11,6 nửa cung — đo bằng librosa, có lẫn nhạc), đọc rất nhanh ~6,7 âm tiết/giây (đo từ phụ đề), liền mạch không nghỉ, giọng kể chuyện hồi hộp. Không xác định được là người thật hay giọng máy, vùng miền chưa nghe được. Chọn giọng AI cùng phong cách (nam, nhiều năng lượng, nhanh) — không nhân bản giọng này."
+  },
+  "retention_devices": [
+    {"name": "Hình gian lận ở khung 0", "at_pct": 0, "how": "Mở bằng tay đang làm việc 'sai' (tô màu che lỗi) trong khi lời nói phần thưởng — người xem muốn biết vì sao."},
+    {"name": "Phần thưởng cụ thể", "at_pct": 0, "how": "Gọi tên món thưởng lớn và người hứa (bố) ngay câu đầu."},
+    {"name": "Near-win một lỗi", "at_pct": 16, "how": "Mọi thứ gần xong, chỉ hỏng đúng một chỗ — hình chỉ rõ chỗ đó."},
+    {"name": "Nỗi sợ bị lộ", "at_pct": 40, "how": "Nói cái giá nếu người lớn phát hiện — open loop kéo tới cuối."},
+    {"name": "Leo thang bằng nhịp cắt", "at_pct": 55, "how": "Cắt mỗi ~1 s khi nhân vật hoảng và làm liều."},
+    {"name": "Cú lật", "at_pct": 80, "how": "Kết quả bất ngờ đến sau một cụm 'không ngờ'."}
+  ],
+  "template_type_mix": {"hook_title": 0, "broll_fullscreen": 90, "talking_point": 0, "stat_callout": 0, "quote_card": 0, "split_compare": 0, "list_reveal": 0, "timeline": 0, "screen_demo": 0, "chapter_card": 0, "outro_cta": 10},
+  "reusable_rules": [
+    "Câu đầu dạng 'nếu làm được [thử thách] thì được [phần thưởng cụ thể của bố/mẹ]', nói xong trong ≤ 3,5 giây; không chào hỏi, không tiêu đề che khung.",
+    "Khung 0 phải là hình hành động gây tò mò liên quan tới lỗi/gian lận/thử thách (không phải hình tĩnh giới thiệu); cảnh đầu được giữ tới 3–3,5 giây nếu hình tự giữ mắt.",
+    "Truyện chỉ có 5 nhịp: đặt cược → một lỗi/thất bại → cách xoay xở và rủi ro → thử lại → kết quả; mỗi nhịp 2–5 giây, tổng 20–30 giây.",
+    "Nhịp cắt tăng dần: 0–25% thời lượng cảnh 3–5 s; 50–95% cảnh ~1 s (40–47 cắt/phút).",
+    "Lời đọc liền mạch, nhanh 5,5–6,7 âm tiết/giây, gần như không có khoảng lặng; chỉ dừng ngắn ở đúng chữ chốt thất bại và chữ chốt thắng.",
+    "Phụ đề 1 từ mỗi nhịp, chữ đậm, mỗi từ một màu tươi, viền đen dày, ở ~76–78% chiều cao khung; không thêm thẻ chữ nào khác.",
+    "Luôn có một chi tiết 'chỉ còn đúng một…' (một lỗi, một món, một lần thử) để người xem dồn mắt vào một điểm.",
+    "Câu kết đến ngay sau payoff, ≤ 2 giây; kênh mình thay lời kêu gọi bấm thích bằng câu đáng kể lại (rules.md 6.5)."
+  ],
+  "do_not_copy": [
+    "Cảnh quay của video mẫu (bản thân video mẫu dùng cảnh quay có chữ ký của một kênh khác) — không dùng bất kỳ khung hình, đồ vật, bàn tay nào trong đó.",
+    "Câu chuyện cụ thể của video mẫu (khối nhiều tầng, tô màu che lỗi, phần thưởng xe máy, xoay 10–12 lần) và lời thoại của nó.",
+    "Câu kêu gọi bấm thích ở cuối và hoạt ảnh biểu tượng trên khung kết.",
+    "Tiêu đề kiểu 'Thật Bất Ngờ' và tên, chữ ký, giọng đọc của kênh gốc.",
+    "Cái kết 'phép màu' không đúng sự thật — kênh mình chỉ kể kết quả có thật hoặc đúng khoa học."
+  ],
+  "confidence": {
+    "level": "medium",
+    "limitations": [
+      "Không xem và không nghe trực tiếp video: dùng số đo cơ học (PySceneDetect 11 cảnh, tốc độ đọc tính từ phụ đề, độ to, tỉ lệ im lặng), 11 khung hình, phụ đề tự động tiếng Việt và đo cao độ giọng bằng librosa.",
+      "Nhạc nền, tiếng động, chất giọng, vùng miền: chưa nghe được — để null hoặc ghi 'không xác định'.",
+      "Phụ đề tự động có thể sai chính tả/ngắt câu; tốc độ 6,66 âm tiết/giây là ước theo khoảng trắng của phụ đề.",
+      "Đo cao độ trên bản trộn (có thể lẫn nhạc) — chỉ dùng để chọn kiểu giọng (nam, cao, nhanh)."
+    ]
+  }
+}
